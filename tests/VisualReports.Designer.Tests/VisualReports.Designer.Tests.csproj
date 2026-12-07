@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+ <ItemGroup>
+  <ProjectReference Include="../../src/VisualReports.Designer.Model/VisualReports.Designer.Model.csproj" />
+ </ItemGroup>
+</Project>

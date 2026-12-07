@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "TEKlocity.VisualReports.Engine": {
+        "type": "Direct",
+        "requested": "[1.0.0, 1.0.0]",
+        "resolved": "1.0.0",
+        "contentHash": "vKQR9As9u0Ftx0Aa0Dpr0aOugI14gZOQ289sAyHfhA9P/HBfAujnr7UpqPmkHBLtEc4BqlmJ6vHyFQ1O2GUisQ==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Charts": "1.0.0",
+          "TEKlocity.VisualReports.Core": "1.0.0"
+        }
+      },
+      "TEKlocity.VisualReports.Pdf": {
+        "type": "Direct",
+        "requested": "[1.0.0, 1.0.0]",
+        "resolved": "1.0.0",
+        "contentHash": "KjSxSSWoSVN489EezvtHsv48xvIuEjIs0u84nfs2Gmxsi43XoIg0Ovf9U4yfTXQpV7PYkHZa3BwW6aJJRbN3aA==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.0.0"
+        }
+      },
+      "TEKlocity.VisualReports.Printing.Windows": {
+        "type": "Direct",
+        "requested": "[1.0.0, 1.0.0]",
+        "resolved": "1.0.0",
+        "contentHash": "UlY3Tikbt8U51DdGFIZ0TpP23nNoCWp5fAbxkbOBo2pCaMHnIeJYEvGsI/q/OAcJ/rNfA61d4KUXxpcFlnzAUQ==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.0.0",
+          "TEKlocity.VisualReports.Rendering.Skia": "1.0.0"
+        }
+      },
+      "TEKlocity.VisualReports.Rendering.Skia": {
+        "type": "Direct",
+        "requested": "[1.0.0, 1.0.0]",
+        "resolved": "1.0.0",
+        "contentHash": "wL/pAFBIaKOhdfnhPBBMzAGrR+L4TvzTBqclwoU9E6a++WhhKSgcQ7Azq6DH10U/qMIOl3zwYlZERRb/pEAbZQ==",
+        "dependencies": {
+          "SkiaSharp": "3.119.4",
+          "SkiaSharp.NativeAssets.Linux": "3.119.4",
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4",
+          "TEKlocity.VisualReports.Engine": "1.0.0"
+        }
+      },
+      "SkiaSharp": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "53NOSUZ1Us+91Sm0uCkIivh/k7jOowRErZT2sIWwPFN9mLUvdxnE6rS4sWo4255+Rd2MWUSF+j0NMZHD6Cke+Q==",
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4"
+        }
+      },
+      "SkiaSharp.NativeAssets.Linux": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "UAyVzbqNfZsZbKbzj68zXLyUyF/SbTKmzTfOO6qDu++dtIUMMTzPBe8oOuzU/DiewpfKoUUlOSsJmqWc6blxBw=="
+      },
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "fgBOWEqbY012x7gMfJU4ezgz6dfhJb30Z6YdW35h85Zoe39+a8YNbAAwL29ihPfWoppg5AjvyKNzD1oCvlqWwA=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg=="
+      },
+      "TEKlocity.VisualReports.Charts": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "iRoCalvMCIqFfcoGLGQ/hb9OYXTTx0AlAdV9Mgy3ZmlzLJsnJFDV4kMEAPy/g1AKnhcXD8Ch20vh7XuDiWQkEA==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Core": "1.0.0"
+        }
+      },
+      "TEKlocity.VisualReports.Core": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "2jgbn8WgT/kDW45sCQ+PLvlRb+KuDNuGcAA9cX0J6YG5wzVvpXTMXNWqvpu0mJ8obJQI0tJ47jDlAhhkjxT0Lw=="
+      }
+    }
+  }
+}

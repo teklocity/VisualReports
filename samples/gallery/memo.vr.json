@@ -1,0 +1,69 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Expandable memo",
+  "page": {
+    "width": 612,
+    "height": 410,
+    "marginLeft": 42,
+    "marginTop": 38,
+    "marginRight": 42,
+    "marginBottom": 38
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "height": 45,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 18
+          },
+          "fontSize": 16,
+          "defaultValue": "SERVICE MEMORANDUM",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Memo",
+      "height": 80,
+      "keepTogether": false,
+      "expandable": true,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "MemoText",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 520,
+            "height": 75
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    }
+  ]
+}

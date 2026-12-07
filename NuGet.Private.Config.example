@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="private-sdk" value="REPLACE_WITH_VERIFIED_LOCAL_SDK_FEED" />
+    <add key="approved-third-party" value="https://api.nuget.org/v3/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="private-sdk"><package pattern="TEKlocity.VisualReports.*" /></packageSource>
+    <packageSource key="approved-third-party"><package pattern="*" /></packageSource>
+  </packageSourceMapping>
+  <auditSources><clear /><add key="nuget-security" value="https://data.nuget.org/v3/index.json" /></auditSources>
+</configuration>

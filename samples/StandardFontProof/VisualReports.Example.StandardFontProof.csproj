@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/VisualReports.Engine/VisualReports.Engine.csproj" />
+    <ProjectReference Include="../../src/VisualReports.Pdf/VisualReports.Pdf.csproj" />
+  </ItemGroup>
+</Project>

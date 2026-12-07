@@ -1,0 +1,102 @@
+name: Visual Reports Windows build and regression gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows-compile-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify installer identity and offline source license notices (not publication clearance)
+        run: python tools/verify_distribution_source.py
+      - name: Verify only release-safe embedded sample artwork is present
+        run: python tools/verify_release_sample_assets.py
+      - name: Online direct, transitive and win-x64 dependency vulnerability gate
+        shell: pwsh
+        run: .\windows\Run-Online-Dependency-Audit.ps1
+      - name: Preserve security evidence, including failed audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-reports-nuget-audit
+          path: artifacts/qa/online-nuget-audit-*
+          if-no-files-found: warn
+      - name: Build desktop and headless solutions with warnings as errors
+        run: |
+          dotnet build VisualReports.Desktop.slnx -c Release --warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build VisualReports.slnx -c Release --warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build VisualReports.WinForms.slnx -c Release --warnaserror
+      - name: Verify printer page plans and bounded Skia printing rasters (not real printer qualification)
+        run: dotnet tests/VisualReports.Printing.Tests/bin/Release/net10.0/VisualReports.Printing.Tests.dll
+      - name: Run engine/model/Skia regressions on real Windows OS
+        run: |
+          dotnet tests/VisualReports.SelfTests/bin/Release/net10.0/VisualReports.SelfTests.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet tests/VisualReports.Designer.Tests/bin/Release/net10.0/VisualReports.Designer.Tests.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet tests/VisualReports.Skia.Tests/bin/Release/net10.0/VisualReports.Skia.Tests.dll
+      - name: Generate every portable PDF tutorial on Windows
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts/examples | Out-Null
+          $names = @('GettingStarted','CustomerDirectory','Invoice','EmployeePictures','MailingLabels',
+              'ExpandableMemo','ConditionalReporting','CustomField','Charting','FontSelection',
+              'ForegroundColors','ChartCatalog','MultiSeriesCharts','ClippedPicture')
+          foreach ($name in $names) {
+            dotnet "samples/$name/bin/Release/net10.0/VisualReports.Example.$name.dll" "artifacts/examples/$name.pdf"
+            if ($LASTEXITCODE -ne 0 -or (Get-Item "artifacts/examples/$name.pdf").Length -lt 900) {
+              throw "PDF tutorial failed: $name"
+            }
+          }
+      - name: Upload PDF evidence for manual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-reports-windows-pdfs
+          path: artifacts/examples/*.pdf
+      - name: Fail-closed published Windows binary and attribution closure (not release approval)
+        shell: pwsh
+        run: |
+          python tools/test_windows_payload_verifier.py
+          if ($LASTEXITCODE -ne 0) { throw "Binary notice verifier self-tests failed" }
+          dotnet publish src/VisualReports.Designer.Avalonia/VisualReports.Designer.Avalonia.csproj -c Release -r win-x64 --self-contained true -p:PublishTrimmed=false -p:PublishSingleFile=false -o artifacts/installer/publish/Designer
+          if ($LASTEXITCODE -ne 0) { throw "Designer private publish failed" }
+          dotnet publish samples/PrintPreview/VisualReports.Example.PrintPreview.csproj -c Release -r win-x64 --self-contained true -p:PublishTrimmed=false -p:PublishSingleFile=false -o artifacts/installer/publish/Dashboard
+          if ($LASTEXITCODE -ne 0) { throw "Dashboard private publish failed" }
+          python tools/test_public_data_payload.py
+          if ($LASTEXITCODE -ne 0) { throw "Public-data payload verifier self-tests failed" }
+          python tools/verify_public_data_payload.py artifacts/installer/publish/Designer
+          if ($LASTEXITCODE -ne 0) { throw "Designer data payload failed" }
+          python tools/verify_public_data_payload.py artifacts/installer/publish/Dashboard
+          if ($LASTEXITCODE -ne 0) { throw "Dashboard data payload failed" }
+          python tools/verify_windows_payload.py
+          if ($LASTEXITCODE -ne 0) { throw "Actual publish graph is not reconciled with declared notices" }
+      - name: Generate resolved NuGet graph SBOMs for actual publish targets
+        shell: pwsh
+        run: |
+          python tools/generate_nuget_sbom.py src/VisualReports.Designer.Avalonia/obj/project.assets.json artifacts/qa/sbom
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/generate_nuget_sbom.py samples/PrintPreview/obj/project.assets.json artifacts/qa/sbom
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-windows-nuget-graph-sboms
+          path: artifacts/qa/sbom/
+          retention-days: 7
+      - name: Retain Windows binary attribution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-reports-private-payload-attribution
+          path: artifacts/qa/windows-payload-preflight.json
+          if-no-files-found: warn

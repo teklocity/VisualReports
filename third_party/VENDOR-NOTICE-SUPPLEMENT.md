@@ -1,0 +1,3 @@
+# Supplemental vendor notice texts
+
+`licenses/vendor-inventory.json` maps exact package versions and SHA-256 values to the original package-provided license and notice texts in `licenses/vendor/`. Texts are deduplicated by content, with their original archive filenames and hashes retained in the inventory. The next installer build must include the inventory and these texts under `Legal/Vendor`. The December 1 installer is preserved; it was built before this supplemental attribution change. The self-contained .NET runtime attribution, legal review, and exact installed-payload verification remain separate requirements.

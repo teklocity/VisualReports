@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="src/VisualReports.Core/VisualReports.Core.csproj" />
+  <Project Path="src/VisualReports.Charts/VisualReports.Charts.csproj" />
+  <Project Path="src/VisualReports.Engine/VisualReports.Engine.csproj" />
+  <Project Path="src/VisualReports.Pdf/VisualReports.Pdf.csproj" />
+  <Project Path="src/VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+  <Project Path="src/VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj" />
+  <Project Path="src/VisualReports.Samples/VisualReports.Samples.csproj" />
+  <Project Path="src/VisualReports.Preview.WinForms/VisualReports.Preview.WinForms.csproj" />
+  <Project Path="samples/EmbeddedWinFormsPreview/VisualReports.Example.EmbeddedWinForms.csproj" />
+</Solution>

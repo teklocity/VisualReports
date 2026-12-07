@@ -1,0 +1,13 @@
+# Repository and continuous qualification
+
+A normal source build is distinct from the frozen private SDK binaries and installer. The `headless.yml`, `desktop-quality.yml`, `windows-build.yml`, `docs-site.yml` and `sdk-quality.yml` workflows are qualification workflows only. They do not publish packages, source releases or GitHub Pages. All use read-only repository token permissions.
+
+The SDK workflow packs only into a fresh temporary private feed; it runs the package verifier, regenerates consumer locks in disposable copies and compares the full dependency graph, allowing only first-party content-hash changes for new CI packages. It never replaces the qualified package bytes or edits committed locks. Linux performs independent Avalonia GUI and active PDF lifecycle checks; Windows builds the eight-package graph and native consumers. Native operator/accessibility/printing acceptance remains separate. The `--frozen-feed` verification path uses the exact approved SHA-256 manifest and exact committed locks instead of rebuilding. Offline review is not a live advisory clearance.
+
+The documentation gate requires all eleven metadata projects for a full Windows build, verifies known API member IDs and current compiled XML inventories, and rejects missing pages/anchors. Linux runs a separately labeled portable check. Actual-data replay verifies the frozen source observations; distribution verification compares data and attribution bytes. Source graph SBOMs are generated from real restore/publish `project.assets.json` inputs, not a fabricated package list; a complete final native runtime/file inventory remains a shipping gate.
+
+Private repository review is not public release approval. Configure branch protection, required checks, secret scanning and access controls on the actual repository; review action pins, public support/disclosure contact, attribution and signing before publication. No automatic public deployment is configured. See [release status](release-status.md).
+
+The independent declared-member inventory compares CLR metadata to generated xrefs, including members absent from XML. See [documentation qualification](documentation-site.md) for the exact omission policy. The two complete quickstarts are compiled and executed verbatim in CI; the partial hierarchy pattern is illustrative. Checkout steps disable persistent Git credentials. Hosted runner and repository settings remain unverified until private import.
+
+The supplemental vendor notice gate (`python tools/check_vendor_notices.py`) verifies original supplied package notice bytes and new installer mapping. The optional installed-root check is for the next installer build; do not use it to reclassify the frozen December 1 build.

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Native WinForms binary packs are explicit after real Windows qualification only. -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../VisualReports.Engine/VisualReports.Engine.csproj" />
+    <ProjectReference Include="../VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <ProjectReference Include="../VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+    <ProjectReference Include="../VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj" />
+  </ItemGroup>
+</Project>

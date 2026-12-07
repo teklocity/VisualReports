@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../VisualReports.Engine/VisualReports.Engine.csproj" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <!-- A normal Windows build does not need native Linux/macOS libraries in every sample's output. -->
+    <!-- Set VisualReportsIncludeCrossPlatformAssets=true when deliberately creating cross-platform packages on Windows. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" Condition="'$(OS)' != 'Windows_NT' Or '$(VisualReportsIncludeCrossPlatformAssets)' == 'true' Or '$(VisualReportsSdkPackaging)' == 'true'" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="3.119.4" Condition="'$(OS)' != 'Windows_NT' Or '$(VisualReportsIncludeCrossPlatformAssets)' == 'true' Or '$(VisualReportsSdkPackaging)' == 'true'" />
+  </ItemGroup>
+</Project>

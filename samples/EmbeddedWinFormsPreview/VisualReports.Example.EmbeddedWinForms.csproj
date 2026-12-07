@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/VisualReports.Preview.WinForms/VisualReports.Preview.WinForms.csproj" />
+    <ProjectReference Include="../../src/VisualReports.Samples/VisualReports.Samples.csproj" />
+  </ItemGroup>
+</Project>

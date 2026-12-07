@@ -1,0 +1,53 @@
+name: Visual Reports headless foundation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check stable product identity
+        run: python tools/check_product_identity.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build all headless projects with XML API documentation
+        run: dotnet build VisualReports.slnx -c Release --warnaserror
+      - name: Run dependency-free regressions
+        run: dotnet tests/VisualReports.SelfTests/bin/Release/net10.0/VisualReports.SelfTests.dll
+      - name: Verify public-data adapters and layouts (isolated test records, no network)
+        run: dotnet tests/VisualReports.PublicData.Tests/bin/Release/net10.0/VisualReports.PublicData.Tests.dll
+      - name: Verify explicit acquisition utility using mocked HTTP only
+        run: dotnet tools/VisualReports.PublicDataAcquire/bin/Release/net10.0/VisualReports.PublicDataAcquire.dll --self-test
+      - name: Verify frozen actual-data observations
+        run: |
+          mkdir -p artifacts/qa
+          python3 engineering/real-data-replay-20261130/verify_snapshot.py samples/data/real-world/snapshot artifacts/qa/actual-observations.json
+          dotnet tests/VisualReports.PublicData.Tests/bin/Release/net10.0/VisualReports.PublicData.Tests.dll --actual artifacts/qa/actual-observations.json
+      - name: Compile and execute exact documented quickstarts
+        run: python3 tools/test_documented_quickstarts.py
+      - name: Verify executable developer tutorials
+        run: |
+          mkdir -p artifacts/examples
+          for example in GettingStarted CustomerDirectory Invoice EmployeePictures MailingLabels ExpandableMemo ConditionalReporting CustomField Charting FontSelection ForegroundColors ChartCatalog MultiSeriesCharts ClippedPicture StandardFontProof; do
+            dotnet "samples/$example/bin/Release/net10.0/VisualReports.Example.$example.dll" "artifacts/examples/$example.pdf"
+            test $(wc -c < "artifacts/examples/$example.pdf") -ge 900
+          done
+      - name: Independent Standard-14 PDF font geometry proof
+        run: |
+          python -m pip install --disable-pip-version-check pymupdf==1.26.7
+          python tools/verify_standard_font_pdf.py artifacts/examples/StandardFontProof.pdf
+      - name: Run complete headless chart catalog as an output-neutral vector PDF
+        run: |
+          test -s artifacts/examples/ChartCatalog.pdf
+          python - <<'PY2'
+          from pathlib import Path
+          data = Path('artifacts/examples/ChartCatalog.pdf').read_bytes()
+          assert data.startswith(b'%PDF-') and b'/Subtype /Image' not in data
+          print('Chart catalog is native-vector PDF:', len(data), 'bytes')
+          PY2

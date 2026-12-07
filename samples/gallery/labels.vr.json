@@ -1,0 +1,61 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Mailing labels",
+  "page": {
+    "width": 612,
+    "height": 792,
+    "marginLeft": 42,
+    "marginTop": 42,
+    "marginRight": 42,
+    "marginBottom": 42
+  },
+  "sections": [
+    {
+      "name": "Label",
+      "height": 52,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Recipient",
+          "bounds": {
+            "x": 0,
+            "y": 2,
+            "width": 300,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Address",
+          "bounds": {
+            "x": 0,
+            "y": 21,
+            "width": 350,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    }
+  ]
+}

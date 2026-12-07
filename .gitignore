@@ -1,0 +1,36 @@
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.idea/
+.DS_Store
+**/docs/_site/
+docs/_site/
+docs/api/*.yml
+*.user
+*.suo
+
+# Local restore cache created by the Windows build script
+.visualreports-local-nuget/
+
+# Private generated Windows setup staging and compiled installer
+/artifacts/installer/
+
+# Local review and generated outputs
+/artifacts/
+/.tools/
+**/__pycache__/
+*.nupkg
+*.snupkg
+*.pfx
+*.p12
+*.usersecrets
+.env
+.env.*
+# Explicit portable documentation check
+/docs/docfx.portable.generated.json
+/docs/_site-portable/
+/docs/api/
+
+/docs/_site-review/
+/docs/docfx.brand-review.generated.json

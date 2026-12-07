@@ -1,0 +1,123 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Sales charts",
+  "page": {
+    "width": 612,
+    "height": 792,
+    "marginLeft": 42,
+    "marginTop": 42,
+    "marginRight": 42,
+    "marginBottom": 42
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "height": 57,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 1,
+            "width": 505,
+            "height": 23.400000000000002
+          },
+          "fontSize": 18,
+          "defaultValue": "CATEGORY SALES ANALYSIS",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null,
+          "kind": null,
+          "showLegend": null
+        },
+        {
+          "typeId": "text",
+          "name": "Description",
+          "bounds": {
+            "x": 0,
+            "y": 34,
+            "width": 500,
+            "height": 18
+          },
+          "fontSize": 10,
+          "defaultValue": "Charts are supplied and printed by the caller",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null,
+          "kind": null,
+          "showLegend": null
+        }
+      ]
+    },
+    {
+      "name": "Bars",
+      "height": 235,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "chart",
+          "name": "RevenueBars",
+          "bounds": {
+            "x": 5,
+            "y": 10,
+            "width": 510,
+            "height": 210
+          },
+          "fontSize": null,
+          "defaultValue": null,
+          "wordWrap": null,
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "justification": null,
+          "fit": null,
+          "assetKey": null,
+          "kind": 0,
+          "showLegend": true
+        }
+      ]
+    },
+    {
+      "name": "Pie",
+      "height": 235,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "chart",
+          "name": "RevenuePie",
+          "bounds": {
+            "x": 5,
+            "y": 10,
+            "width": 510,
+            "height": 210
+          },
+          "fontSize": null,
+          "defaultValue": null,
+          "wordWrap": null,
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "justification": null,
+          "fit": null,
+          "assetKey": null,
+          "kind": 1,
+          "showLegend": true
+        }
+      ]
+    }
+  ]
+}

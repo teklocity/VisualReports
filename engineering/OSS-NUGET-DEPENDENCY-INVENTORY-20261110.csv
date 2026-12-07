@@ -1,0 +1,26 @@
+package,version,license_declaration_type,declared_license,legacy_license_url,note
+Avalonia,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Angle.Windows.Natives,2.1.27548.20260419,file,LICENSE,https://aka.ms/deprecateLicenseUrl,Package metadata only; legal/provenance review required
+Avalonia.BuildServices,11.3.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Desktop,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.FreeDesktop,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.FreeDesktop.AtSpi,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.HarfBuzz,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Native,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Remote.Protocol,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Skia,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Themes.Fluent,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.Win32,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Avalonia.X11,12.1.2,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+HarfBuzzSharp,8.3.1.3,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+HarfBuzzSharp.NativeAssets.Linux,8.3.1.3,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+HarfBuzzSharp.NativeAssets.macOS,8.3.1.3,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+HarfBuzzSharp.NativeAssets.WebAssembly,8.3.1.3,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+HarfBuzzSharp.NativeAssets.Win32,8.3.1.3,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+MicroCom.Runtime,0.11.6,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+SkiaSharp,3.119.4,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+SkiaSharp.NativeAssets.Linux,3.119.4,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+SkiaSharp.NativeAssets.macOS,3.119.4,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+SkiaSharp.NativeAssets.WebAssembly,3.119.4,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+SkiaSharp.NativeAssets.Win32,3.119.4,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required
+Tmds.DBus.Protocol,0.94.1,expression,MIT,https://licenses.nuget.org/MIT,Package metadata only; legal/provenance review required

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "TEKlocity.VisualReports.Engine": {
+        "type": "Direct",
+        "requested": "[1.1.0-preview.2, 1.1.0-preview.2]",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "eDyHgAtmK5ExVKgZSly9RJJUxbywX4WVAdgWUpNogm0mID7ZQtdRvql855FAxEHg9N4DSdBc7EQkzNrPHMLQBw==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Charts": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Core": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Pdf": {
+        "type": "Direct",
+        "requested": "[1.1.0-preview.2, 1.1.0-preview.2]",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "3e/9iWg+fC/QTglxswgxiP1wW1sDeUCdxA8jgBskzqxuJSlLnN4z6Y3aaygde/nVChzMvsjHaFom4oSZtgqdMA==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Charts": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "TbzeQLMtAfv/jp0nKLkecgXnF6SsivxcKsHaRvcHQh3F5+it5zj4vdVrBZ5OP5OEvJunKfvTylytVsLHLNzoHQ==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Core": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Core": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "C+vQ87tkBwHNGgO7tgStwzkrRBbYJRjeCr+RD8J+6bF15skDzNdq0saTcS9U0JZTlBet+aF2cu5tDf3F2W4IMQ=="
+      }
+    }
+  }
+}

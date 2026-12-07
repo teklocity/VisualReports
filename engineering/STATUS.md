@@ -1,0 +1,61 @@
+> **November 4 (PDF low-retention writer) update:** Complete-report PDF preflight is preserved, but encoded page streams and unique picture XObjects are discarded during preflight and re-encoded one at a time during output. 240-page/216,000-operation Linux managed retention at first byte dropped from 31,676,736 bytes (prior writer) to 475,592 bytes (new writer), with a 721 ms to 1,001 ms CPU tradeoff. Six reference PDF SHA-256 values remained identical. Full Debug/Release builds, 200/200 distinct tests, 14/14 Linux GUI diagnostics, and full DocFX build PASS; Windows, printer, and original charts parity remain OPEN. See `QA-PDF-LOW-RETENTION-20261104.md` and `HANDOFF-PDF-LOW-RETENTION-20261104.md`.
+
+> **November 4 (DocFX 2.81.0 full site) update:** Supplied offline DocFX package verified and executed with .NET SDK 10.0.402. Full conceptual + API site generation PASS, 0 warnings/errors, 98 API HTML pages, 1,364 generated local links verified, 8 documented project inputs. Prior broken source link repaired. Windows acceptance, historical Visual Charts parity, licensing/IP and publication authorization remain OPEN. See `QA-DOCFX-FULL-SITE-20261104.md`.
+
+> **November 4 (Cache Rollback + DocFX Gate) update:** The bitmap cache now rolls back only new insertions on failed page construction, preserving existing images and the displayed page. Actual Linux Avalonia GUI suite 12/12 PASS including pixel/entry budgets and safe retry. CI now validates *generated* DocFX articles and API HTML with positive/negative verifier fixtures; full DocFX site build remains OPEN due to offline toolchain. Native Windows acceptance and historic Visual Charts parity remain OPEN. See `QA-CACHE-ROLLBACK-DOCFX-20261104.md` and `ACCEPTANCE-MATRIX-CACHE-ROLLBACK-20261104.md`.
+
+# Visual Reports — Engineering Status
+
+**Product:** Visual Reports (TEKlocity LLC). **Stage:** engineering development snapshot, not authorized for public release. The owner controls version and release-stage labeling through external folders; namespaces, assemblies and product titles stay version-independent.
+
+## November 3 sidebar/field-appearance follow-up (current cumulative source)
+
+- Replaced the **nested** Report Structure/Fields sidebar scrollers with two separate, vertically allocated scrolling regions, ensuring a Fields scrollbar is never clipped by the upper sidebar scroll; 38-item live Xvfb overflow tested.
+- INSERT Text/Line/Shape/Picture/Chart command targets now have subtle permanent backgrounds and borders. In actual report fields, added nullable **Text BackColor**, nullable **Rectangle BackColor**, and **Line StrokeColor** via typed model, strict JSON, validated undoable IDE editors, engine, PDF, Avalonia and Skia; transparent/black defaults preserve old definitions. A line does not have a fill area. Historic VB6/`OLE_COLOR` parity remains open.
+- Linux .NET 10.0.402 Desktop + Headless Debug/Release zero warnings/errors. Engine **53/53**, Designer **104/104**, Skia **14/14**, **171/171 PASS** each config. All 12 developer examples generated and parsed, direct vector PDF colors inspected; X11 live palette/field swatch/canvas interaction and 38-field scrolling PASS. Evidence: `engineering/QA-SIDEBAR-FIELD-APPEARANCE-20261103.md`. Native Windows, physical printer and full DocFX acceptance **OPEN**.
+
+## Verified current source baseline — November 3, 2026
+
+- New **TextField ForeColor** contract: 24-bit opaque RGB, default black for existing definitions; typed output-neutral `RgbColor` and optional experimental JSON field metadata. Unsupported field types reject text-only color metadata.
+- IDE-style Avalonia Properties: selecting a text field exposes **Appearance → ForeColor**, a visible color swatch and **…** RGB palette/hex dialog. OK is validated, undoable, and atomic; Cancel/close is non-mutating. The designer and interactive composed-page preview display the selected color; direct PDF emits actual RGB text and underline operators.
+- Added `samples/ForegroundColors` as the **twelfth** independent executable C# PDF tutorial, using actual developer-directed `SetValue` / `PrintSection` execution. Existing eleven example projects, standalone paginated `PrintPreview` GUI and seven gallery cases preserved.
+- Independently restored and compiled using offline .NET SDK **10.0.402** / Avalonia **12.1.2** on Linux. **Desktop and headless Debug/Release** builds all passed with **0 warnings/errors**. Engine **48/48**, Designer **96/96**, Skia **12/12** = **156/156 PASS** in both configurations. All twelve example PDFs generated and parsed. Actual Linux Avalonia GUI selection and color-picker workflow exercised via X11, and sample PDF rendered and RGB text values inspected. See `engineering/FOREGROUND-COLOR-QA-20261103.md`.
+- DocFX local TOC links: **23 PASS**; actual DocFX site build **NOT VERIFIED**.
+
+## November 3 font-dialog UX and installed-family follow-up (this source snapshot)
+
+- Corrected pinned **ALIGN** and **ARRANGE** toolbar group height/vertical alignment to match FILE, EDIT, INSERT and TEXT groups.
+- Condensed the Font dialog (no redundant heading or PDF explanation, no filler space), reduced the **PDF compatibility fonts** checkbox prominence, and kept it inline beside **Font family**. The checked state restricts choices to Standard-14; unchecking actually enables installed system font choices, which can be committed and undone.
+- Added provisional `TextField.FontName` storage with opt-in Skia mixed-font metrics, designer/Print Preview path and PDF output. No bundled fonts, no authorization to embed proprietary fonts. Standard-family direct PDF output remains unchanged; unsupported Unicode/shaping and unavailable installed faces fail rather than substitute silently.
+- Independently rebuilt Desktop + Headless Debug/Release with zero warnings/errors. Engine **50/50**, Designer **96/96**, Skia **14/14**, total **160/160** in each configuration. All 12 example PDFs parsed; a separate mixed-font PDF contains searchable text and two embedded subset fonts. Actual Linux Xvfb GUI smoke passed for checkbox enablement, dialog, definition, export, Cancel and Undo/Redo. Native Windows acceptance, full DocFX build and print-spool support are **not verified**. See `engineering/QA-FONT-DIALOG-ALIGNMENT-20261103.md`.
+
+## November 3 report-outline scroll and keyboard follow-up
+
+- The **Fields / selected section** ListBox and the full left outline now have bounded/scrolling viewports. Previously the unbounded left StackPanel could render the final field below the window without a reachable scrollbar. The field list scrolls on its own; the full pane scrolls when vertical space is insufficient.
+- Keyboard accessibility has a new field/section canvas vertical slice: Tab/Shift+Tab focus traversal, high-contrast focused border, Space/Enter activation and Ctrl+Space multiselect. Outline item sources are preserved across selection updates so native ListBox Up/Down navigation retains focus, and canvas arrow nudging is scoped to the selected focused canvas field instead of intercepting control navigation.
+- Real Linux Xvfb keyboard events were injected: Tab + Space moved selection from ReportTitle to ReportDate; Shift+Tab + Space returned to ReportTitle; native ListBox Down selected ReportDate without moving report geometry. Independent in-process Avalonia test checked 818 logical pixels of outline content against a 747-pixel viewport, accessible tab stops, and routed Space/Enter no-mutation selection. Screenshots and test record: `engineering/evidence/2026-11-03-outline-keyboard/` and `engineering/QA-OUTLINE-KEYBOARD-20261103.md`.
+- Full Desktop and headless Debug/Release solution builds (four combinations) succeeded with zero warnings/errors; pre-existing Engine 50/50, Designer 96/96 and Skia 14/14 tests passed in both configurations. Native Windows keyboard/visual accessibility, high-DPI and screen reader acceptance remain open.
+
+## November 3 INSERT-toolbox mouse drag-and-drop follow-up
+
+- Previous keyboard/outline and geometry QA did **not** verify dragging a new field from a toolbar icon. The existing INSERT commands only inserted on Click; no native toolbox drag source or canvas drop target existed. The Windows Picture drag failure was reproducible as missing functionality.
+- Added typed, in-process native Avalonia drag/drop for INSERT **Text, Line, Shape, Picture, Chart**, with left-button movement threshold, visual drop rectangle, snap-aware placement and target-section selection. Section headers, gaps/dividers, rulers and insufficient section dimensions cannot accept drops. Click-to-insert is preserved; no duplicate field is created on drop. Each successful drop is one validated, undoable document edit.
+- Added seven independently exercised designer-model drop planning/Undo tests. Complete Desktop/Headless Debug/Release builds passed with zero warnings/errors. Engine **50/50**, Designer **103/103**, Skia **14/14**, **167/167 PASS** in both configurations. Real Linux/X11 mouse pointer injection verified Picture→Header and Text→Detail tool drags, single-click Picture insertion, rejection on Header title, Ctrl+Z and repositioning an existing Picture. Screenshots and logs in `engineering/evidence/2026-11-03-toolbox-drag/`; exact report `engineering/QA-TOOLBOX-DRAG-DROP-20261103.md`. Native Windows, touch, high-DPI and accessibility acceptance remain OPEN.
+
+## Preserved architectural and UX decisions
+
+- Unbanded, developer-directed report execution. The application decides field values and calls `PrintSection`; the engine only composes pages. Report design is separate from business data, output rendering, and printer controls. No mandatory EMF, data source or implicit band execution.
+- Avalonia designer with a reusable metadata-driven IDE PropertyGrid, categorized/alphabetical modes, compound Font, section/page mouse resizing, configurable physical units, Picture and Chart fields, sample gallery, and interactive **Print Preview** of actual sample execution (page navigation, zoom, PDF export). Interactive print preview is **not** printer-spool support.
+- The Font dialog keeps the user-requested **PDF compatibility fonts** checkbox immediately **beside Font family**, using its smaller label. Checked: only PDF Standard-14 families Helvetica/Times/Courier are selectable; unchecked: locally installed faces are enabled and persist through an experimental Skia mixed-font PDF/preview path. Do not infer approved embedding rights, universal font support or physical printer support.
+- Experimental Skia Unicode PDF adapter remains opt-in with restricted LTR text support and separate validation; it is **not** yet an approved universal rendering path.
+
+## Outstanding acceptance and release gates
+
+- **Native Windows acceptance:** SDK 10.0.302 desktop launch, selection, swatch placement, color picker, invalid hex handling, Cancel/OK, Undo, high DPI, and preview/PDF fidelity need CTO review. A Linux UI pass does not establish this.
+- Original VB6 field properties: initial Text/Rectangle **BackColor** vertical slice implemented, but exact legacy Back Color semantics remain open. **Border, Border Width, Border Style, Limit Size** are open; ForeColor remains opaque RGB text/underline.
+- Installed-font full parity, portable metrics/fallback, Unicode shaping, font embedding/licensing; physical printing; preview/PDF/printer fidelity; original Visual Charts full API/feature parity; original designer parity; legacy `.vrd` import; complete pagination, high-volume/edge-case QA.
+- Actual DocFX site build; explicit OSS license, intellectual-property provenance and publication authorization.
+
+History and prior QA evidence remain in the other `engineering/` records. Those older documents contain historical test counts and open issues as of their own increments; this file and the latest QA record govern the current acceptance state.
+
+- **November 4 preview-image resource increment:** recurring image content is shared across Preview page changes through a bounded 16-entry/16-million-decoded-pixel cache with window-close disposal. Real Linux GUI check passed 240 navigations with one decode of the repeated asset; native Windows resource and printing acceptance remain open. See `engineering/qa/PREVIEW-BITMAP-CACHE-QA-20261104.md`.

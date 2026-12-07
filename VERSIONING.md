@@ -1,0 +1,3 @@
+# Versioning and compatibility
+
+Product and SDK target version is 1.0.0. Preserve the eight qualified 1.1.0-preview.2 packages unchanged. New 1.0.0 packages are private release-version candidates, not authorized for publication. Keep final package bytes and NuGet-generated locks together; never replace an already qualified or published version with different bytes. CI disposable packages are not the frozen feed. Public API/schema freeze, signing and distribution remain governed decisions. Current report format is `.vr.json` v1; COM/OCX and original binary `.vrd` import are excluded. WebAssembly is outside 1.0.0.

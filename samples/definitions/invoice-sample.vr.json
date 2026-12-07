@@ -1,0 +1,185 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Invoice / Developer-directed example",
+  "page": {
+    "width": 612,
+    "height": 792,
+    "marginLeft": 48,
+    "marginTop": 48,
+    "marginRight": 48,
+    "marginBottom": 48
+  },
+  "sections": [
+    {
+      "name": "PageHeader",
+      "height": 36,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 430,
+            "height": 30
+          },
+          "fontSize": 18,
+          "defaultValue": "VISUAL REPORTS / INVOICE",
+          "wordWrap": true
+        }
+      ]
+    },
+    {
+      "name": "Header",
+      "height": 68,
+      "keepTogether": true,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Customer",
+          "bounds": {
+            "x": 0,
+            "y": 2,
+            "width": 420,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true
+        },
+        {
+          "typeId": "text",
+          "name": "Number",
+          "bounds": {
+            "x": 0,
+            "y": 26,
+            "width": 420,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true
+        },
+        {
+          "typeId": "line",
+          "name": "Underline",
+          "bounds": {
+            "x": 0,
+            "y": 62,
+            "width": 510,
+            "height": 0
+          },
+          "fontSize": null,
+          "defaultValue": null,
+          "wordWrap": null
+        }
+      ]
+    },
+    {
+      "name": "Detail",
+      "height": 23,
+      "keepTogether": true,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Item",
+          "bounds": {
+            "x": 6,
+            "y": 0,
+            "width": 410,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true
+        },
+        {
+          "typeId": "text",
+          "name": "Amount",
+          "bounds": {
+            "x": 420,
+            "y": 0,
+            "width": 88,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true
+        }
+      ]
+    },
+    {
+      "name": "Total",
+      "height": 35,
+      "keepTogether": true,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "line",
+          "name": "TopLine",
+          "bounds": {
+            "x": 0,
+            "y": 2,
+            "width": 510,
+            "height": 0
+          },
+          "fontSize": null,
+          "defaultValue": null,
+          "wordWrap": null
+        },
+        {
+          "typeId": "text",
+          "name": "Label",
+          "bounds": {
+            "x": 250,
+            "y": 9,
+            "width": 120,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "Invoice total:",
+          "wordWrap": true
+        },
+        {
+          "typeId": "text",
+          "name": "GrandTotal",
+          "bounds": {
+            "x": 420,
+            "y": 9,
+            "width": 90,
+            "height": 20
+          },
+          "fontSize": 11,
+          "defaultValue": "$5,250.00",
+          "wordWrap": true
+        }
+      ]
+    },
+    {
+      "name": "Footer",
+      "height": 20,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Page",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 250,
+            "height": 15
+          },
+          "fontSize": 9,
+          "defaultValue": "",
+          "wordWrap": true
+        }
+      ]
+    }
+  ]
+}

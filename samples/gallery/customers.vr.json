@@ -1,0 +1,153 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Customer listing",
+  "page": {
+    "width": 612,
+    "height": 792,
+    "marginLeft": 42,
+    "marginTop": 42,
+    "marginRight": 42,
+    "marginBottom": 42
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "height": 64,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 450,
+            "height": 18
+          },
+          "fontSize": 18,
+          "defaultValue": "CUSTOMER DIRECTORY",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Columns",
+          "bounds": {
+            "x": 0,
+            "y": 35,
+            "width": 510,
+            "height": 18
+          },
+          "fontSize": 10,
+          "defaultValue": "Customer                        City                        Region",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Detail",
+      "height": 24,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Customer",
+          "bounds": {
+            "x": 0,
+            "y": 2,
+            "width": 190,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "City",
+          "bounds": {
+            "x": 200,
+            "y": 2,
+            "width": 160,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Region",
+          "bounds": {
+            "x": 375,
+            "y": 2,
+            "width": 120,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Footer",
+      "height": 24,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Summary",
+          "bounds": {
+            "x": 0,
+            "y": 4,
+            "width": 500,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    }
+  ]
+}

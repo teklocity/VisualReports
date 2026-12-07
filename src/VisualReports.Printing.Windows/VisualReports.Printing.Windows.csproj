@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../VisualReports.Engine/VisualReports.Engine.csproj" />
+    <ProjectReference Include="../VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+  </ItemGroup>
+</Project>

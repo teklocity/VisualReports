@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Visual Reports document icon">
+<rect x="10" y="10" width="492" height="492" rx="100" fill="#153A56"/>
+<rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#3F7792" stroke-width="7"/>
+<path d="M142 88H313L392 167V417Q392 429 380 429H142Q130 429 130 417V100Q130 88 142 88Z" fill="#F7FBFF"/>
+<path d="M313 88V155Q313 167 325 167H392Z" fill="#C6E2EF"/>
+<path d="M313 88V167H392" fill="none" stroke="#91B9D1" stroke-width="5"/>
+<rect x="166" y="208" width="159" height="14" rx="7" fill="#3F7792"/>
+<rect x="166" y="238" width="113" height="12" rx="6" fill="#8BAABF"/>
+<rect x="168" y="333" width="37" height="51" rx="6" fill="#65B0B1"/>
+<rect x="217" y="301" width="37" height="83" rx="6" fill="#3B94AE"/>
+<rect x="266" y="275" width="37" height="109" rx="6" fill="#266E96"/>
+<path d="M160 390H330" stroke="#A4C1D0" stroke-width="8" stroke-linecap="round"/>
+</svg>

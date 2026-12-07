@@ -1,0 +1,180 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Invoice and pagination",
+  "page": {
+    "width": 612,
+    "height": 480,
+    "marginLeft": 42,
+    "marginTop": 30,
+    "marginRight": 42,
+    "marginBottom": 32
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "height": 55,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 450,
+            "height": 18
+          },
+          "fontSize": 18,
+          "defaultValue": "INVOICE 10842",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Columns",
+          "bounds": {
+            "x": 0,
+            "y": 32,
+            "width": 510,
+            "height": 18
+          },
+          "fontSize": 10,
+          "defaultValue": "Line                  Item description                            Amount",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Detail",
+      "height": 23,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "LineNo",
+          "bounds": {
+            "x": 0,
+            "y": 2,
+            "width": 45,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Description",
+          "bounds": {
+            "x": 90,
+            "y": 2,
+            "width": 280,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Amount",
+          "bounds": {
+            "x": 425,
+            "y": 2,
+            "width": 90,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Footer",
+      "height": 25,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Page",
+          "bounds": {
+            "x": 0,
+            "y": 4,
+            "width": 330,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "Developer-controlled page footer",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Totals",
+      "height": 31,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Total",
+          "bounds": {
+            "x": 300,
+            "y": 5,
+            "width": 210,
+            "height": 18
+          },
+          "fontSize": 13,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    }
+  ]
+}

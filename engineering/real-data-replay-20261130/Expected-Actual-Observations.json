@@ -1,0 +1,687 @@
+{
+  "microsoft": {
+    "2022": {
+      "Revenue": "198270000000",
+      "Net income": "72738000000",
+      "Total assets": "364840000000",
+      "Total liabilities": "198298000000",
+      "Operating cash flow": "89035000000",
+      "Investing cash flow": "-30311000000",
+      "Financing cash flow": "-58876000000"
+    },
+    "2023": {
+      "Revenue": "211915000000",
+      "Net income": "72361000000",
+      "Total assets": "411976000000",
+      "Total liabilities": "205753000000",
+      "Operating cash flow": "87582000000",
+      "Investing cash flow": "-22680000000",
+      "Financing cash flow": "-43935000000"
+    },
+    "2024": {
+      "Revenue": "245122000000",
+      "Net income": "88136000000",
+      "Total assets": "512163000000",
+      "Total liabilities": "243686000000",
+      "Operating cash flow": "118548000000",
+      "Investing cash flow": "-96970000000",
+      "Financing cash flow": "-37757000000"
+    },
+    "2025": {
+      "Revenue": "281724000000",
+      "Net income": "101832000000",
+      "Total assets": "619003000000",
+      "Total liabilities": "275524000000",
+      "Operating cash flow": "136162000000",
+      "Investing cash flow": "-72599000000",
+      "Financing cash flow": "-51699000000"
+    },
+    "2026": {
+      "Revenue": "331839000000",
+      "Net income": "133749000000",
+      "Total assets": "758376000000",
+      "Total liabilities": "315989000000",
+      "Operating cash flow": "182935000000",
+      "Investing cash flow": "-139500000000",
+      "Financing cash flow": "-52546000000"
+    }
+  },
+  "secRecords": [
+    {
+      "year": 2022,
+      "label": "Revenue",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "val": 198270000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2022,
+      "label": "Net income",
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "val": 72738000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2022,
+      "label": "Total assets",
+      "tag": "Assets",
+      "unit": "USD",
+      "end": "2022-06-30",
+      "val": 364840000000,
+      "accn": "0000950170-23-035122",
+      "fy": 2023,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2023-07-27",
+      "frame": "CY2022Q2I"
+    },
+    {
+      "year": 2022,
+      "label": "Total liabilities",
+      "tag": "Liabilities",
+      "unit": "USD",
+      "end": "2022-06-30",
+      "val": 198298000000,
+      "accn": "0000950170-23-035122",
+      "fy": 2023,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2023-07-27",
+      "frame": "CY2022Q2I"
+    },
+    {
+      "year": 2022,
+      "label": "Operating cash flow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "val": 89035000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2022,
+      "label": "Investing cash flow",
+      "tag": "NetCashProvidedByUsedInInvestingActivities",
+      "unit": "USD",
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "val": -30311000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2022,
+      "label": "Financing cash flow",
+      "tag": "NetCashProvidedByUsedInFinancingActivities",
+      "unit": "USD",
+      "start": "2021-07-01",
+      "end": "2022-06-30",
+      "val": -58876000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2023,
+      "label": "Revenue",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "val": 211915000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2023"
+    },
+    {
+      "year": 2023,
+      "label": "Net income",
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "val": 72361000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30"
+    },
+    {
+      "year": 2023,
+      "label": "Total assets",
+      "tag": "Assets",
+      "unit": "USD",
+      "end": "2023-06-30",
+      "val": 411976000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2023,
+      "label": "Total liabilities",
+      "tag": "Liabilities",
+      "unit": "USD",
+      "end": "2023-06-30",
+      "val": 205753000000,
+      "accn": "0000950170-24-087843",
+      "fy": 2024,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2024-07-30"
+    },
+    {
+      "year": 2023,
+      "label": "Operating cash flow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "val": 87582000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2023"
+    },
+    {
+      "year": 2023,
+      "label": "Investing cash flow",
+      "tag": "NetCashProvidedByUsedInInvestingActivities",
+      "unit": "USD",
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "val": -22680000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2023"
+    },
+    {
+      "year": 2023,
+      "label": "Financing cash flow",
+      "tag": "NetCashProvidedByUsedInFinancingActivities",
+      "unit": "USD",
+      "start": "2022-07-01",
+      "end": "2023-06-30",
+      "val": -43935000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2023"
+    },
+    {
+      "year": 2024,
+      "label": "Revenue",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "val": 245122000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2024"
+    },
+    {
+      "year": 2024,
+      "label": "Net income",
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "val": 88136000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "year": 2024,
+      "label": "Total assets",
+      "tag": "Assets",
+      "unit": "USD",
+      "end": "2024-06-30",
+      "val": 512163000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2024Q2I"
+    },
+    {
+      "year": 2024,
+      "label": "Total liabilities",
+      "tag": "Liabilities",
+      "unit": "USD",
+      "end": "2024-06-30",
+      "val": 243686000000,
+      "accn": "0000950170-25-100235",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-07-30",
+      "frame": "CY2024Q2I"
+    },
+    {
+      "year": 2024,
+      "label": "Operating cash flow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "val": 118548000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2024"
+    },
+    {
+      "year": 2024,
+      "label": "Investing cash flow",
+      "tag": "NetCashProvidedByUsedInInvestingActivities",
+      "unit": "USD",
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "val": -96970000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2024"
+    },
+    {
+      "year": 2024,
+      "label": "Financing cash flow",
+      "tag": "NetCashProvidedByUsedInFinancingActivities",
+      "unit": "USD",
+      "start": "2023-07-01",
+      "end": "2024-06-30",
+      "val": -37757000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2024"
+    },
+    {
+      "year": 2025,
+      "label": "Revenue",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "val": 281724000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025"
+    },
+    {
+      "year": 2025,
+      "label": "Net income",
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "val": 101832000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "year": 2025,
+      "label": "Total assets",
+      "tag": "Assets",
+      "unit": "USD",
+      "end": "2025-06-30",
+      "val": 619003000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025Q2I"
+    },
+    {
+      "year": 2025,
+      "label": "Total liabilities",
+      "tag": "Liabilities",
+      "unit": "USD",
+      "end": "2025-06-30",
+      "val": 275524000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025Q2I"
+    },
+    {
+      "year": 2025,
+      "label": "Operating cash flow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "val": 136162000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025"
+    },
+    {
+      "year": 2025,
+      "label": "Investing cash flow",
+      "tag": "NetCashProvidedByUsedInInvestingActivities",
+      "unit": "USD",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "val": -72599000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025"
+    },
+    {
+      "year": 2025,
+      "label": "Financing cash flow",
+      "tag": "NetCashProvidedByUsedInFinancingActivities",
+      "unit": "USD",
+      "start": "2024-07-01",
+      "end": "2025-06-30",
+      "val": -51699000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2025"
+    },
+    {
+      "year": 2026,
+      "label": "Revenue",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "val": 331839000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2026"
+    },
+    {
+      "year": 2026,
+      "label": "Net income",
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "val": 133749000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "year": 2026,
+      "label": "Total assets",
+      "tag": "Assets",
+      "unit": "USD",
+      "end": "2026-06-30",
+      "val": 758376000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "year": 2026,
+      "label": "Total liabilities",
+      "tag": "Liabilities",
+      "unit": "USD",
+      "end": "2026-06-30",
+      "val": 315989000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "year": 2026,
+      "label": "Operating cash flow",
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "val": 182935000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2026"
+    },
+    {
+      "year": 2026,
+      "label": "Investing cash flow",
+      "tag": "NetCashProvidedByUsedInInvestingActivities",
+      "unit": "USD",
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "val": -139500000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2026"
+    },
+    {
+      "year": 2026,
+      "label": "Financing cash flow",
+      "tag": "NetCashProvidedByUsedInFinancingActivities",
+      "unit": "USD",
+      "start": "2025-07-01",
+      "end": "2026-06-30",
+      "val": -52546000000,
+      "accn": "0001193125-26-323660",
+      "fy": 2026,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "frame": "CY2026"
+    }
+  ],
+  "gdp": [
+    {
+      "period": "2016",
+      "value": "18804913000000"
+    },
+    {
+      "period": "2017",
+      "value": "19612102000000"
+    },
+    {
+      "period": "2018",
+      "value": "20656516000000"
+    },
+    {
+      "period": "2019",
+      "value": "21539982000000"
+    },
+    {
+      "period": "2020",
+      "value": "21375281000000"
+    },
+    {
+      "period": "2021",
+      "value": "23725645000000"
+    },
+    {
+      "period": "2022",
+      "value": "26054614000000"
+    },
+    {
+      "period": "2023",
+      "value": "27811517000000"
+    },
+    {
+      "period": "2024",
+      "value": "29298013000000"
+    },
+    {
+      "period": "2025",
+      "value": "30769700000000"
+    }
+  ],
+  "rates": {
+    "Treasury Bills": [
+      {
+        "period": "2026-04",
+        "value": "3.696"
+      },
+      {
+        "period": "2026-05",
+        "value": "3.690"
+      },
+      {
+        "period": "2026-06",
+        "value": "3.706"
+      },
+      {
+        "period": "2026-07",
+        "value": "3.758"
+      },
+      {
+        "period": "2026-08",
+        "value": "3.788"
+      },
+      {
+        "period": "2026-09",
+        "value": "3.870"
+      },
+      {
+        "period": "2026-10",
+        "value": "4.014"
+      }
+    ],
+    "Treasury Bonds": [
+      {
+        "period": "2026-04",
+        "value": "3.403"
+      },
+      {
+        "period": "2026-05",
+        "value": "3.413"
+      },
+      {
+        "period": "2026-06",
+        "value": "3.430"
+      },
+      {
+        "period": "2026-07",
+        "value": "3.442"
+      },
+      {
+        "period": "2026-08",
+        "value": "3.453"
+      },
+      {
+        "period": "2026-09",
+        "value": "3.466"
+      },
+      {
+        "period": "2026-10",
+        "value": "3.483"
+      }
+    ],
+    "Treasury Notes": [
+      {
+        "period": "2026-04",
+        "value": "3.230"
+      },
+      {
+        "period": "2026-05",
+        "value": "3.248"
+      },
+      {
+        "period": "2026-06",
+        "value": "3.283"
+      },
+      {
+        "period": "2026-07",
+        "value": "3.309"
+      },
+      {
+        "period": "2026-08",
+        "value": "3.345"
+      },
+      {
+        "period": "2026-09",
+        "value": "3.383"
+      },
+      {
+        "period": "2026-10",
+        "value": "3.399"
+      }
+    ]
+  }
+}

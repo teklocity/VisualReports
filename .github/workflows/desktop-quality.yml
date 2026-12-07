@@ -1,0 +1,59 @@
+name: Visual Reports desktop build and model regressions
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify-desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check stable product identity
+        run: python tools/check_product_identity.py
+      - name: Verify installer identity and offline source license notices (not publication clearance)
+        run: python tools/verify_distribution_source.py
+      - name: Verify release-safe embedded sample artwork
+        run: python tools/verify_release_sample_assets.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate Visual Reports application icon assets
+        run: python tools/check_icon_assets.py
+      - name: Compile desktop and library solution with XML API comments
+        run: dotnet build VisualReports.Desktop.slnx -c Release --warnaserror
+      - name: Verify DocFX table-of-contents targets (not a DocFX build)
+        run: python tools/check_doc_links.py
+      - name: Validate designer document transactions
+        run: dotnet tests/VisualReports.Designer.Tests/bin/Release/net10.0/VisualReports.Designer.Tests.dll
+      - name: Verify user-local appearance persistence and safe fallbacks
+        run: dotnet tests/VisualReports.Appearance.Tests/bin/Release/net10.0/VisualReports.Appearance.Tests.dll
+      - name: Real Avalonia Xvfb smoke checks (isolated Linux UI processes)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth
+          bash tools/run_designer_xvfb_smoke.sh
+      - name: Real-data Designer gallery delta
+        run: |
+          mkdir -p artifacts/qa
+          VR_PUBLIC_DATA_GALLERY_SMOKE_OUTPUT="$PWD/artifacts/qa/public-gallery.txt" VR_AUTO_EXIT_AFTER_SMOKE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout 90 xvfb-run -a dotnet src/VisualReports.Designer.Avalonia/bin/Release/net10.0/VisualReports.Designer.Avalonia.dll
+          grep -q "^PASS" artifacts/qa/public-gallery.txt
+      - name: Upload Linux GUI diagnostic results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-reports-linux-designer-qa
+          path: artifacts/qa/*
+      - name: Verify printer page plans and bounded Skia printing rasters (not real printer qualification)
+        run: dotnet tests/VisualReports.Printing.Tests/bin/Release/net10.0/VisualReports.Printing.Tests.dll
+      - name: Validate experimental Unicode PDF rendering
+        run: dotnet tests/VisualReports.Skia.Tests/bin/Release/net10.0/VisualReports.Skia.Tests.dll
+      - name: Run Unicode typography example when platform fonts are available
+        run: |
+          mkdir -p artifacts/examples
+          dotnet "samples/UnicodeTypography/bin/Release/net10.0/VisualReports.Example.UnicodeTypography.dll" artifacts/examples/UnicodeTypography.pdf
+          test -s artifacts/examples/UnicodeTypography.pdf
+      - name: Validate reporting engine compatibility baseline
+        run: dotnet build VisualReports.slnx -c Release --warnaserror && dotnet tests/VisualReports.SelfTests/bin/Release/net10.0/VisualReports.SelfTests.dll

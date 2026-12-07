@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Installer/">
+    <File Path="installer/VisualReports.iss" />
+    <File Path="installer/README.md" />
+    <File Path="windows/Build-Windows-Setup.cmd" />
+  </Folder>
+  <Project Path="src/VisualReports.Core/VisualReports.Core.csproj" />
+  <Project Path="src/VisualReports.Charts/VisualReports.Charts.csproj" />
+  <Project Path="src/VisualReports.Engine/VisualReports.Engine.csproj" />
+  <Project Path="src/VisualReports.Samples/VisualReports.Samples.csproj" />
+  <Project Path="src/VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <Project Path="src/VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+    <Project Path="src/VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj" />
+  <Project Path="src/VisualReports.Designer.Model/VisualReports.Designer.Model.csproj" />
+  <Project Path="src/VisualReports.Preview.Avalonia/VisualReports.Preview.Avalonia.csproj" />
+  <Project Path="src/VisualReports.Designer.Avalonia/VisualReports.Designer.Avalonia.csproj" />
+  <Project Path="samples/EmbeddedAvaloniaPreview/VisualReports.Example.EmbeddedAvalonia.csproj" />
+  <Project Path="samples/PrintPreview/VisualReports.Example.PrintPreview.csproj" />
+  <Project Path="samples/DirectWindowsPrint/VisualReports.Example.DirectWindowsPrint.csproj" />
+  <Project Path="tests/VisualReports.Designer.Tests/VisualReports.Designer.Tests.csproj" />
+  <Project Path="tests/VisualReports.Appearance.Tests/VisualReports.Appearance.Tests.csproj" />
+  <Project Path="tests/VisualReports.Skia.Tests/VisualReports.Skia.Tests.csproj" />
+  <Project Path="tests/VisualReports.Printing.Tests/VisualReports.Printing.Tests.csproj" />
+  <Project Path="tests/VisualReports.PublicData.Tests/VisualReports.PublicData.Tests.csproj" />
+</Solution>

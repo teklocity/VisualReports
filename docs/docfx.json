@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "files": [
+            "VisualReports.Core/VisualReports.Core.csproj",
+            "VisualReports.Engine/VisualReports.Engine.csproj",
+            "VisualReports.Charts/VisualReports.Charts.csproj",
+            "VisualReports.Samples/VisualReports.Samples.csproj",
+            "VisualReports.Pdf/VisualReports.Pdf.csproj",
+            "VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj",
+            "VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj",
+            "VisualReports.Designer.Model/VisualReports.Designer.Model.csproj",
+            "VisualReports.Preview.Avalonia/VisualReports.Preview.Avalonia.csproj",
+            "VisualReports.Designer.Avalonia/VisualReports.Designer.Avalonia.csproj",
+            "VisualReports.Preview.WinForms/VisualReports.Preview.WinForms.csproj"
+          ],
+          "src": "../src"
+        }
+      ],
+      "dest": "api"
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "articles/**.md",
+          "articles/toc.yml",
+          "api/**.yml",
+          "api/**.md"
+        ]
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "templates/teklocity"
+    ],
+    "globalMetadata": {
+      "_appTitle": "TEKlocity Visual Reports",
+      "_appName": "TEKlocity Visual Reports",
+      "_appFooter": "TEKlocity | Visual Reports 1.0.0 \u00b7 Private review",
+      "_appLogoPath": "assets/brand/visual-reports.svg",
+      "_appFaviconPath": "assets/brand/visual-reports.ico",
+      "_enableSearch": true
+    },
+    "resource": [
+      {
+        "files": [
+          "assets/**"
+        ]
+      }
+    ]
+  }
+}

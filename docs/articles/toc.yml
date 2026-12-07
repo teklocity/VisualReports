@@ -1,0 +1,100 @@
+- name: Start here
+  href: programming-guide.md
+  items:
+  - name: Release status and support boundaries
+    href: release-status.md
+  - name: Developer programming guide
+    href: programming-guide.md
+  - name: Install and integrate the private SDK
+    href: private-nuget-sdk.md
+  - name: Support and troubleshooting
+    href: troubleshooting.md
+- name: Design reports
+  href: designer-manual.md
+  items:
+  - name: Designer user manual
+    href: designer-manual.md
+  - name: Using the Avalonia designer
+    href: designer-usage.md
+  - name: Workspace, physical page setup and section editing
+    href: workspace-page-and-section.md
+  - name: Visual Reports designer — contract and lifecycle
+    href: designer-model.md
+  - name: IDE-style Properties window
+    href: ide-property-grid.md
+  - name: Report field layout and editing
+    href: layout-editing.md
+  - name: Interactive section height and page width
+    href: interactive-sizing.md
+  - name: Clipboard and section organization
+    href: clipboard-and-section-organization.md
+  - name: Measurement units
+    href: measurement-units.md
+  - name: Field and section reference
+    href: field-reference.md
+  - name: Versioned report-definition format (experimental)
+    href: definition-format.md
+- name: Reporting and output
+  href: execution-model.md
+  items:
+  - name: Developer-directed execution model
+    href: execution-model.md
+  - name: Field extensibility
+    href: field-extensions.md
+  - name: Text fields, formatting and PDF behavior
+    href: text-formatting.md
+  - name: Text foreground colors
+    href: text-foreground-color.md
+  - name: Background fills and line colors
+    href: field-backgrounds-and-line-color.md
+  - name: Line and rectangle stroke styles
+    href: line-and-rectangle-styles.md
+  - name: Font properties and application-executed Print Preview
+    href: font-properties-and-print-preview.md
+  - name: Picture fields and runtime image values
+    href: picture-fields.md
+  - name: Vector chart fields and the standalone Visual Charts library
+    href: charts.md
+  - name: Output-independent rendering
+    href: rendering.md
+  - name: Typography experiment — optional Skia PDF adapter
+    href: typography-experiment.md
+  - name: Direct Windows printing from executed-report Preview
+    href: physical-printing.md
+  - name: 'Large-report output: streaming and hybrid page storage'
+    href: large-report-output.md
+- name: Application integration
+  href: private-nuget-sdk.md
+  items:
+  - name: Embed a native Avalonia report preview
+    href: embedded-avalonia-preview.md
+  - name: Embed a native Windows Forms report preview
+    href: embedded-winforms-preview.md
+  - name: Hosting, asynchronous operations and resource ownership
+    href: host-lifecycle.md
+  - name: Native WinForms SDK qualification and package consumption
+    href: native-winforms-sdk-staging.md
+- name: Samples
+  href: sample-gallery.md
+  items:
+  - name: Sample Gallery and Dashboard
+    href: sample-gallery.md
+  - name: Independent C# application examples
+    href: code-examples.md
+  - name: Northwind Sample Dashboard
+    href: northwind-sample-dashboard.md
+  - name: Real-world financial and economic reports
+    href: real-data-showcase.md
+- name: Architecture and maintenance
+  href: architecture-decisions.md
+  items:
+  - name: Visual Reports architecture decision register
+    href: architecture-decisions.md
+  - name: Modern v1.0 scope
+    href: modern-v1-release-scope.md
+  - name: 'Production qualification: Preview, PDF and Windows printing'
+    href: rendering-print-qualification.md
+  - name: Build and validate the Visual Reports documentation site
+    href: documentation-site.md
+  - name: Repository and continuous qualification
+    href: repository-quality.md

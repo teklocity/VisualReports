@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <ProjectReference Include="../VisualReports.Core/VisualReports.Core.csproj" />
+    <ProjectReference Include="../VisualReports.Engine/VisualReports.Engine.csproj" />
+    <ProjectReference Include="../VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <ProjectReference Include="../VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+    <ProjectReference Include="../VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../VisualReports.Core/VisualReports.Core.csproj" />
+    <ProjectReference Include="../VisualReports.Engine/VisualReports.Engine.csproj" />
+    <EmbeddedResource Include="../../samples/data/northwind.sample.json" LogicalName="VisualReports.Samples.Data.northwind.sample.json" />
+    <Content Include="../../samples/data/real-world/ATTRIBUTION.md" Link="real-world/ATTRIBUTION.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../samples/data/real-world/snapshot/provenance.json')" />
+    <Content Include="../../samples/data/real-world/snapshot/provenance.json" Link="real-world/provenance.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../samples/data/real-world/snapshot/provenance.json')" />
+    <Content Include="../../samples/data/real-world/snapshot/raw/*.json" Link="real-world/raw/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Assets/demo-portrait.png" />
+    <EmbeddedResource Include="Assets/demo-badge.jpg" />
+    <EmbeddedResource Include="Assets/northwind-employee-*.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Set the Explorer/taskbar icon on Windows; release names stay in folder labels. -->
+    <ApplicationIcon>Assets/VisualReports.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Avalonia window icon on Windows, Linux and other supported desktop hosts. -->
+    <AvaloniaResource Include="Assets/VisualReports.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Avalonia packages are restored from a locally supplied, pinned NuGet feed for reproducible builds. -->
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <ProjectReference Include="../VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <ProjectReference Include="../VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+    <ProjectReference Include="../VisualReports.Designer.Model/VisualReports.Designer.Model.csproj" />
+    <ProjectReference Include="../VisualReports.Samples/VisualReports.Samples.csproj" />
+    <ProjectReference Include="../VisualReports.Preview.Avalonia/VisualReports.Preview.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

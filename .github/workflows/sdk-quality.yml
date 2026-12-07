@@ -1,0 +1,61 @@
+name: Visual Reports isolated SDK qualification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install desktop test display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth
+      - name: Verify SDK version graph promotion guards
+        run: python3 tools/test_sdk_version_alignment.py
+      - name: Private ephemeral packages and independent consumer lifecycle
+        run: python3 tools/qualify_sdk_ci.py --gui --evidence artifacts/qa/sdk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-linux-sdk-evidence
+          path: artifacts/qa/sdk/
+          retention-days: 7
+  windows-sdk:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify SDK version graph promotion guards
+        run: python tools/test_sdk_version_alignment.py
+      - name: Native eight-package build and independent consumers
+        run: python tools/qualify_sdk_ci.py --evidence artifacts/qa/sdk --candidate-feed-output artifacts/private-sdk-1.0.0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-windows-sdk-evidence
+          path: artifacts/qa/sdk/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: private-windows-sdk-1.0.0-candidate
+          path: artifacts/private-sdk-1.0.0/
+          retention-days: 7
+# Private CI candidate artifact only. Do not merge with the Linux feed or publish it.
+# No public release, GitHub Pages, or feed push.
+# Hosted Windows compile/restore isn't a substitute for native operator/UI acceptance.

@@ -1,0 +1,169 @@
+{
+  "format": "visualreports.definition",
+  "version": 1,
+  "name": "Sales summary",
+  "page": {
+    "width": 612,
+    "height": 792,
+    "marginLeft": 42,
+    "marginTop": 42,
+    "marginRight": 42,
+    "marginBottom": 42
+  },
+  "sections": [
+    {
+      "name": "Header",
+      "height": 55,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Title",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 490,
+            "height": 18
+          },
+          "fontSize": 18,
+          "defaultValue": "SALES SUMMARY",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "height": 35,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "GroupName",
+          "bounds": {
+            "x": 0,
+            "y": 4,
+            "width": 440,
+            "height": 18
+          },
+          "fontSize": 13,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Detail",
+      "height": 24,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Product",
+          "bounds": {
+            "x": 16,
+            "y": 2,
+            "width": 320,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        },
+        {
+          "typeId": "text",
+          "name": "Revenue",
+          "bounds": {
+            "x": 370,
+            "y": 2,
+            "width": 136,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Subtotal",
+      "height": 27,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "GroupTotal",
+          "bounds": {
+            "x": 300,
+            "y": 4,
+            "width": 205,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": true,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    },
+    {
+      "name": "Note",
+      "height": 45,
+      "keepTogether": false,
+      "expandable": false,
+      "fields": [
+        {
+          "typeId": "text",
+          "name": "Warning",
+          "bounds": {
+            "x": 10,
+            "y": 10,
+            "width": 475,
+            "height": 18
+          },
+          "fontSize": 11,
+          "defaultValue": "",
+          "wordWrap": true,
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "justification": 0,
+          "fit": null,
+          "assetKey": null
+        }
+      ]
+    }
+  ]
+}

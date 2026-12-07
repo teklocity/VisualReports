@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <ProjectReference Include="../../src/VisualReports.Samples/VisualReports.Samples.csproj" /></ItemGroup>
+  <ItemGroup>
+    <None Include="../../samples/definitions/invoice-sample.vr.json"
+          Link="Fixtures/invoice-sample.vr.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

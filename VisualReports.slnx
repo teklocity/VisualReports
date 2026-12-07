@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/Installer/">
+    <File Path="installer/VisualReports.iss" />
+    <File Path="installer/README.md" />
+    <File Path="windows/Build-Windows-Setup.cmd" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/VisualReports.Sample/VisualReports.Sample.csproj" />
+    <Project Path="samples/VisualReports.GalleryExport/VisualReports.GalleryExport.csproj" />
+    <Project Path="samples/GettingStarted/VisualReports.Example.GettingStarted.csproj" />
+    <Project Path="samples/DirectWindowsPrint/VisualReports.Example.DirectWindowsPrint.csproj" />
+    <Project Path="samples/CustomerDirectory/VisualReports.Example.CustomerDirectory.csproj" />
+    <Project Path="samples/Invoice/VisualReports.Example.Invoice.csproj" />
+    <Project Path="samples/EmployeePictures/VisualReports.Example.EmployeePictures.csproj" />
+    <Project Path="samples/MailingLabels/VisualReports.Example.MailingLabels.csproj" />
+    <Project Path="samples/ExpandableMemo/VisualReports.Example.ExpandableMemo.csproj" />
+    <Project Path="samples/ConditionalReporting/VisualReports.Example.ConditionalReporting.csproj" />
+    <Project Path="samples/CustomField/VisualReports.Example.CustomField.csproj" />
+    <Project Path="samples/Charting/VisualReports.Example.Charting.csproj" />
+    <Project Path="samples/UnicodeTypography/VisualReports.Example.UnicodeTypography.csproj" />
+    <Project Path="samples/FontSelection/VisualReports.Example.FontSelection.csproj" />
+    <Project Path="samples/ForegroundColors/VisualReports.Example.ForegroundColors.csproj" />
+    <Project Path="samples/ChartCatalog/VisualReports.Example.ChartCatalog.csproj" />
+    <Project Path="samples/MultiSeriesCharts/VisualReports.Example.MultiSeriesCharts.csproj" />
+    <Project Path="samples/ClippedPicture/VisualReports.Example.ClippedPicture.csproj" />
+    <Project Path="samples/StandardFontProof/VisualReports.Example.StandardFontProof.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/VisualReports.Core/VisualReports.Core.csproj" />
+    <Project Path="src/VisualReports.Charts/VisualReports.Charts.csproj" />
+    <Project Path="src/VisualReports.Engine/VisualReports.Engine.csproj" />
+  <Project Path="src/VisualReports.Samples/VisualReports.Samples.csproj" />
+    <Project Path="src/VisualReports.Pdf/VisualReports.Pdf.csproj" />
+    <Project Path="src/VisualReports.Rendering.Skia/VisualReports.Rendering.Skia.csproj" />
+    <Project Path="src/VisualReports.Printing.Windows/VisualReports.Printing.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VisualReports.SelfTests/VisualReports.SelfTests.csproj" />
+    <Project Path="tests/VisualReports.Skia.Tests/VisualReports.Skia.Tests.csproj" />
+    <Project Path="tests/VisualReports.Printing.Tests/VisualReports.Printing.Tests.csproj" />
+  </Folder>
+  <Project Path="tests/VisualReports.PublicData.Tests/VisualReports.PublicData.Tests.csproj" />
+  <Project Path="tools/VisualReports.PublicDataAcquire/VisualReports.PublicDataAcquire.csproj" />
+</Solution>

@@ -1,0 +1,407 @@
+{
+  "Categories": [
+    {
+      "CategoryID": 1,
+      "CategoryName": "Beverages"
+    },
+    {
+      "CategoryID": 2,
+      "CategoryName": "Condiments"
+    },
+    {
+      "CategoryID": 3,
+      "CategoryName": "Confections"
+    },
+    {
+      "CategoryID": 4,
+      "CategoryName": "Dairy Products"
+    },
+    {
+      "CategoryID": 5,
+      "CategoryName": "Grains/Cereals"
+    },
+    {
+      "CategoryID": 6,
+      "CategoryName": "Meat/Poultry"
+    },
+    {
+      "CategoryID": 7,
+      "CategoryName": "Produce"
+    },
+    {
+      "CategoryID": 8,
+      "CategoryName": "Seafood"
+    }
+  ],
+  "Customers": [
+    {
+      "CustomerID": "ALFKI",
+      "CompanyName": "Alfreds Futterkiste",
+      "ContactName": "Maria Anders",
+      "Address": "Obere Str. 57",
+      "City": "Berlin",
+      "PostalCode": "12209",
+      "Country": "Germany"
+    },
+    {
+      "CustomerID": "ANATR",
+      "CompanyName": "Ana Trujillo Emparedados y helados",
+      "ContactName": "Ana Trujillo",
+      "Address": "Avda. de la Constitución 2222",
+      "City": "México D.F.",
+      "PostalCode": "05021",
+      "Country": "Mexico"
+    },
+    {
+      "CustomerID": "ANTON",
+      "CompanyName": "Antonio Moreno Taquería",
+      "ContactName": "Antonio Moreno",
+      "Address": "Mataderos 2312",
+      "City": "México D.F.",
+      "PostalCode": "05023",
+      "Country": "Mexico"
+    },
+    {
+      "CustomerID": "AROUT",
+      "CompanyName": "Around the Horn",
+      "ContactName": "Thomas Hardy",
+      "Address": "120 Hanover Sq.",
+      "City": "London",
+      "PostalCode": "WA1 1DP",
+      "Country": "UK"
+    },
+    {
+      "CustomerID": "BERGS",
+      "CompanyName": "Berglunds snabbköp",
+      "ContactName": "Christina Berglund",
+      "Address": "Berguvsvägen 8",
+      "City": "Luleå",
+      "PostalCode": "S-958 22",
+      "Country": "Sweden"
+    },
+    {
+      "CustomerID": "BLAUS",
+      "CompanyName": "Blauer See Delikatessen",
+      "ContactName": "Hanna Moos",
+      "Address": "Forsterstr. 57",
+      "City": "Mannheim",
+      "PostalCode": "68306",
+      "Country": "Germany"
+    },
+    {
+      "CustomerID": "BLONP",
+      "CompanyName": "Blondesddsl père et fils",
+      "ContactName": "Frédérique Citeaux",
+      "Address": "24, place Kléber",
+      "City": "Strasbourg",
+      "PostalCode": "67000",
+      "Country": "France"
+    },
+    {
+      "CustomerID": "BOLID",
+      "CompanyName": "Bólido Comidas preparadas",
+      "ContactName": "Martín Sommer",
+      "Address": "C/ Araquil, 67",
+      "City": "Madrid",
+      "PostalCode": "28023",
+      "Country": "Spain"
+    },
+    {
+      "CustomerID": "VINET",
+      "CompanyName": "Vins et alcools Chevalier",
+      "ContactName": null,
+      "Address": "59 rue de l-Abbaye",
+      "City": "Reims",
+      "PostalCode": "51100",
+      "Country": "France"
+    },
+    {
+      "CustomerID": "TOMSP",
+      "CompanyName": "Toms Spezialitäten",
+      "ContactName": null,
+      "Address": "Luisenstr. 48",
+      "City": "Münster",
+      "PostalCode": "44087",
+      "Country": "Germany"
+    },
+    {
+      "CustomerID": "HANAR",
+      "CompanyName": "Hanari Carnes",
+      "ContactName": null,
+      "Address": "Rua do Paço, 67",
+      "City": "Rio de Janeiro",
+      "PostalCode": "05454-876",
+      "Country": "Brazil"
+    },
+    {
+      "CustomerID": "VICTE",
+      "CompanyName": "Victuailles en stock",
+      "ContactName": null,
+      "Address": "2, rue du Commerce",
+      "City": "Lyon",
+      "PostalCode": "69004",
+      "Country": "France"
+    }
+  ],
+  "Employees": [
+    {
+      "EmployeeID": 1,
+      "FirstName": "Nancy",
+      "LastName": "Davolio",
+      "Title": "Sales Representative"
+    },
+    {
+      "EmployeeID": 3,
+      "FirstName": "Janet",
+      "LastName": "Leverling",
+      "Title": "Sales Representative"
+    },
+    {
+      "EmployeeID": 4,
+      "FirstName": "Margaret",
+      "LastName": "Peacock",
+      "Title": "Sales Representative"
+    },
+    {
+      "EmployeeID": 5,
+      "FirstName": "Steven",
+      "LastName": "Buchanan",
+      "Title": "Sales Manager"
+    },
+    {
+      "EmployeeID": 6,
+      "FirstName": "Michael",
+      "LastName": "Suyama",
+      "Title": "Sales Representative"
+    }
+  ],
+  "Products": [
+    {
+      "ProductID": 1,
+      "ProductName": "Chai",
+      "CategoryID": 1,
+      "UnitPrice": 18,
+      "UnitsInStock": 39
+    },
+    {
+      "ProductID": 2,
+      "ProductName": "Chang",
+      "CategoryID": 1,
+      "UnitPrice": 19,
+      "UnitsInStock": 17
+    },
+    {
+      "ProductID": 11,
+      "ProductName": "Queso Cabrales",
+      "CategoryID": 4,
+      "UnitPrice": 21,
+      "UnitsInStock": 22
+    },
+    {
+      "ProductID": 42,
+      "ProductName": "Singaporean Hokkien Fried Mee",
+      "CategoryID": 5,
+      "UnitPrice": 14,
+      "UnitsInStock": 26
+    },
+    {
+      "ProductID": 72,
+      "ProductName": "Mozzarella di Giovanni",
+      "CategoryID": 4,
+      "UnitPrice": 34.8,
+      "UnitsInStock": 14
+    },
+    {
+      "ProductID": 14,
+      "ProductName": "Tofu",
+      "CategoryID": 7,
+      "UnitPrice": 23.25,
+      "UnitsInStock": 35
+    },
+    {
+      "ProductID": 51,
+      "ProductName": "Manjimup Dried Apples",
+      "CategoryID": 7,
+      "UnitPrice": 53,
+      "UnitsInStock": 20
+    },
+    {
+      "ProductID": 41,
+      "ProductName": "Jack's New England Clam Chowder",
+      "CategoryID": 8,
+      "UnitPrice": 9.65,
+      "UnitsInStock": 85
+    },
+    {
+      "ProductID": 65,
+      "ProductName": "Louisiana Fiery Hot Pepper Sauce",
+      "CategoryID": 2,
+      "UnitPrice": 21.05,
+      "UnitsInStock": 76
+    },
+    {
+      "ProductID": 22,
+      "ProductName": "Gustaf's Knäckebröd",
+      "CategoryID": 5,
+      "UnitPrice": 21,
+      "UnitsInStock": 104
+    },
+    {
+      "ProductID": 57,
+      "ProductName": "Ravioli Angelo",
+      "CategoryID": 5,
+      "UnitPrice": 19.5,
+      "UnitsInStock": 36
+    },
+    {
+      "ProductID": 20,
+      "ProductName": "Sir Rodney's Marmalade",
+      "CategoryID": 3,
+      "UnitPrice": 81,
+      "UnitsInStock": 40
+    },
+    {
+      "ProductID": 33,
+      "ProductName": "Geitost",
+      "CategoryID": 4,
+      "UnitPrice": 2.5,
+      "UnitsInStock": 112
+    },
+    {
+      "ProductID": 60,
+      "ProductName": "Camembert Pierrot",
+      "CategoryID": 4,
+      "UnitPrice": 34,
+      "UnitsInStock": 19
+    }
+  ],
+  "Orders": [
+    {
+      "OrderID": 10248,
+      "CustomerID": "VINET",
+      "EmployeeID": 5,
+      "OrderDate": "2016-07-04",
+      "Freight": 32.38,
+      "ShipName": "Vins et alcools Chevalier",
+      "ShipAddress": "59 rue de l-Abbaye",
+      "ShipCity": "Reims",
+      "ShipPostalCode": "51100",
+      "ShipCountry": "France"
+    },
+    {
+      "OrderID": 10249,
+      "CustomerID": "TOMSP",
+      "EmployeeID": 6,
+      "OrderDate": "2016-07-05",
+      "Freight": 11.61,
+      "ShipName": "Toms Spezialitäten",
+      "ShipAddress": "Luisenstr. 48",
+      "ShipCity": "Münster",
+      "ShipPostalCode": "44087",
+      "ShipCountry": "Germany"
+    },
+    {
+      "OrderID": 10250,
+      "CustomerID": "HANAR",
+      "EmployeeID": 4,
+      "OrderDate": "2016-07-08",
+      "Freight": 65.83,
+      "ShipName": "Hanari Carnes",
+      "ShipAddress": "Rua do Paço, 67",
+      "ShipCity": "Rio de Janeiro",
+      "ShipPostalCode": "05454-876",
+      "ShipCountry": "Brazil"
+    },
+    {
+      "OrderID": 10251,
+      "CustomerID": "VICTE",
+      "EmployeeID": 3,
+      "OrderDate": "2016-07-08",
+      "Freight": 41.34,
+      "ShipName": "Victuailles en stock",
+      "ShipAddress": "2, rue du Commerce",
+      "ShipCity": "Lyon",
+      "ShipPostalCode": "69004",
+      "ShipCountry": "France"
+    }
+  ],
+  "Order Details": [
+    {
+      "OrderID": 10248,
+      "ProductID": 11,
+      "UnitPrice": 14,
+      "Quantity": 12,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10248,
+      "ProductID": 42,
+      "UnitPrice": 9.8,
+      "Quantity": 10,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10248,
+      "ProductID": 72,
+      "UnitPrice": 34.8,
+      "Quantity": 5,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10249,
+      "ProductID": 14,
+      "UnitPrice": 18.6,
+      "Quantity": 9,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10249,
+      "ProductID": 51,
+      "UnitPrice": 42.4,
+      "Quantity": 40,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10250,
+      "ProductID": 41,
+      "UnitPrice": 7.7,
+      "Quantity": 10,
+      "Discount": 0
+    },
+    {
+      "OrderID": 10250,
+      "ProductID": 51,
+      "UnitPrice": 42.4,
+      "Quantity": 35,
+      "Discount": 0.15
+    },
+    {
+      "OrderID": 10250,
+      "ProductID": 65,
+      "UnitPrice": 16.8,
+      "Quantity": 15,
+      "Discount": 0.15
+    },
+    {
+      "OrderID": 10251,
+      "ProductID": 22,
+      "UnitPrice": 16.8,
+      "Quantity": 6,
+      "Discount": 0.05
+    },
+    {
+      "OrderID": 10251,
+      "ProductID": 57,
+      "UnitPrice": 15.6,
+      "Quantity": 15,
+      "Discount": 0.05
+    },
+    {
+      "OrderID": 10251,
+      "ProductID": 65,
+      "UnitPrice": 16.8,
+      "Quantity": 20,
+      "Discount": 0
+    }
+  ]
+}

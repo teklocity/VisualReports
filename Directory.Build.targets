@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Opt-in PRIVATE NuGet SDK packaging. This does not change normal Designer/Dashboard/installer builds. Six framework-independent SDK packages, Avalonia Preview, and an optional native WinForms Preview package map to existing assemblies. WinForms packaging is gated on independent Windows qualification.
+  -->
+  <PropertyGroup Condition="'$(VisualReportsSdkPackaging)' == 'true' and
+    ('$(MSBuildProjectName)' == 'VisualReports.Core' or
+     '$(MSBuildProjectName)' == 'VisualReports.Charts' or
+     '$(MSBuildProjectName)' == 'VisualReports.Engine' or
+     '$(MSBuildProjectName)' == 'VisualReports.Pdf' or
+     '$(MSBuildProjectName)' == 'VisualReports.Rendering.Skia' or
+     '$(MSBuildProjectName)' == 'VisualReports.Printing.Windows' or
+     '$(MSBuildProjectName)' == 'VisualReports.Preview.Avalonia' or
+     '$(MSBuildProjectName)' == 'VisualReports.Preview.WinForms')">
+    <IsPackable>true</IsPackable>
+    <PackageId>TEKlocity.$(MSBuildProjectName)</PackageId>
+    <PackageVersion Condition="'$(VisualReportsSdkVersion)' != ''">$(VisualReportsSdkVersion)</PackageVersion>
+    <Authors>TEKlocity LLC</Authors>
+    <Copyright>Copyright 2026 TEKlocity LLC</Copyright>
+    <Title>$(PackageId)</Title>
+    <Description>Visual Reports reusable .NET 10 reporting SDK component: $(MSBuildProjectName). Standalone Designer installation is not required. Private 1.0.0 release-version candidate; not authorized for redistribution.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.SDK.md</PackageReadmeFile>
+    <PackageTags>reporting;visual-reports;dotnet10;TEKlocity</PackageTags>
+    <IncludeSymbols>false</IncludeSymbols>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VisualReportsSdkPackaging)' == 'true' and '$(PackageId)' == 'TEKlocity.$(MSBuildProjectName)'">
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)NOTICE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)README.SDK.md" Pack="true" PackagePath="README.SDK.md" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="legal/THIRD-PARTY-NOTICES.md" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/licenses/MIT-LICENSE.txt" Pack="true" PackagePath="legal/MIT-LICENSE.txt" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/licenses/ANGLE-LICENSE.txt" Pack="true" PackagePath="legal/ANGLE-LICENSE.txt" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/VENDOR-NOTICE-SUPPLEMENT.md" Pack="true" PackagePath="legal/VENDOR-NOTICE-SUPPLEMENT.md" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/licenses/vendor-inventory.json" Pack="true" PackagePath="legal/vendor-inventory.json" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)third_party/licenses/vendor/*" Pack="true" PackagePath="legal/vendor/" Visible="false" />
+  </ItemGroup>
+  <Target Name="_ValidatePrivateVisualReportsSdkPackage" BeforeTargets="GenerateNuspec" Condition="'$(VisualReportsSdkPackaging)' == 'true'">
+    <Error Condition="'$(PackageId)' != 'TEKlocity.$(MSBuildProjectName)'" Text="Only explicitly configured Visual Reports SDK projects (six libraries and explicitly gated native UI previews) may be packed." />
+    <Error Condition="'$(VisualReportsSdkVersion)' != '1.0.0' or '$(PackageVersion)' != '1.0.0'" Text="Explicit VisualReportsSdkVersion=1.0.0 required; historical prerelease packages must not be overwritten." />
+    <Error Condition="'$(Configuration)' != 'Release'" Text="SDK candidates must be packed in Release configuration." />
+    <!-- A PRIVATE STAGING package must exist before a NuGet-only host can qualify it. -->
+    <Error Condition="'$(MSBuildProjectName)' == 'VisualReports.Preview.WinForms' and '$(VisualReportsWinFormsNativeAccepted)' != 'true' and '$(VisualReportsWinFormsPrivatePack)' != 'true'" Text="WinForms Preview package BLOCKED. Use VisualReportsWinFormsPrivatePack=true for a private Windows Release candidate (not approved for redistribution), or VisualReportsWinFormsNativeAccepted=true only after complete native qualification." />
+    <Error Condition="'$(MSBuildProjectName)' == 'VisualReports.Preview.WinForms' and '$(OS)' != 'Windows_NT'" Text="WinForms package requires native Windows build. No synthetic/Linux WinForms binary is authorized." />
+    <Error Condition="'$(MSBuildProjectName)' == 'VisualReports.Preview.WinForms' and '$(VisualReportsWinFormsPrivatePack)' == 'true' and '$(Configuration)' != 'Release'" Text="WinForms private package requires a Release build." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)LICENSE') or !Exists('$(MSBuildThisFileDirectory)third_party/THIRD-PARTY-NOTICES.md')" Text="Legal payload missing; fail closed." />
+  </Target>
+</Project>

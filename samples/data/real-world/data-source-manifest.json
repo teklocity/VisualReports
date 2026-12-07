@@ -1,0 +1,14 @@
+{
+  "title": "TEKlocity Visual Reports — real public JSON showcase data sources",
+  "created_utc_date": "2026-11-27",
+  "status": "URLs for acquisition; this package contains no downloaded dataset responses",
+  "scope": "Visual Reports samples only, not Archy",
+  "sources": [
+    {"id":"SEC-MS","required":true,"title":"Microsoft SEC XBRL company facts","url":"https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json","proposed_file":"data/real-world/raw/sec-microsoft-companyfacts.json"},
+    {"id":"SEC-AAPL","required":false,"title":"Apple SEC XBRL company facts","url":"https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json","proposed_file":"data/real-world/raw/sec-apple-companyfacts.json"},
+    {"id":"WB-GDP","required":true,"title":"World Bank U.S. GDP","url":"https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.CD?format=json&per_page=100","proposed_file":"data/real-world/raw/worldbank-us-gdp.json"},
+    {"id":"TREASURY","required":true,"title":"U.S. Treasury average interest rates","url":"https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page%5Bsize%5D=100","proposed_file":"data/real-world/raw/treasury-average-interest-rates.json"},
+    {"id":"CMS","required":false,"title":"CMS Medicare provider enrollment sample","url":"https://data.cms.gov/data-api/v1/dataset/2457ea29-fc82-48b0-86ec-3b0755de7515/data?size=100","proposed_file":"data/real-world/raw/cms-provider-enrollment.json"},
+    {"id":"GITHUB","required":false,"title":"GitHub VS Code issue and PR records","url":"https://api.github.com/repos/microsoft/vscode/issues?state=all&per_page=100","proposed_file":"data/real-world/raw/github-vscode-issues.json"}
+  ]
+}

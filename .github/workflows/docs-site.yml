@@ -1,0 +1,92 @@
+name: Visual Reports DocFX website build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  full-reference:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build all documented APIs including native WinForms
+        shell: pwsh
+        run: |
+          dotnet build VisualReports.Desktop.slnx -c Release --warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build VisualReports.WinForms.slnx -c Release --warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify source links and coverage-gate negative cases
+        shell: pwsh
+        run: |
+          python tools/check_doc_links.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/test_check_docfx_site.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/test_declared_api.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build tools/VisualReports.ApiInventory -c Release --warnaserror
+      - name: Install DocFX 2.81.0
+        run: dotnet tool install docfx --tool-path .tools --version 2.81.0
+      - name: Build complete reference and verify every known API ID
+        shell: pwsh
+        run: |
+          .\.tools\docfx.exe docs/docfx.json --warningsAsErrors
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/apply_docfx_brand.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_docfx_site.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_docfx_brand.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_api_coverage.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_declared_api.py docs/_site --evidence artifacts/qa/declared-api.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-docfx-full-reference
+          path: docs/_site
+          retention-days: 7
+  portable-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compile portable APIs
+        run: dotnet build VisualReports.Desktop.slnx -c Release --warnaserror
+      - name: Build portable-only reference (does not qualify WinForms)
+        run: |
+          python3 tools/configure_docfx.py
+          dotnet tool install docfx --tool-path .tools --version 2.81.0
+          ./.tools/docfx docs/docfx.portable.generated.json --warningsAsErrors
+          python3 tools/apply_docfx_brand.py docs/_site-portable
+          python3 tools/check_docfx_site.py docs/_site-portable --portable
+          python3 tools/check_docfx_brand.py docs/_site-portable
+          python3 tools/check_api_coverage.py docs/_site-portable --portable
+          dotnet build tools/VisualReports.ApiInventory -c Release --warnaserror
+          python3 tools/test_declared_api.py
+          python3 tools/check_declared_api.py docs/_site-portable --portable --evidence artifacts/qa/declared-api-portable.json
+      - name: Qualify actual rendered browser experience
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium
+          python3 tools/check_docfx_browser.py docs/_site-portable
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-docfx-browser-evidence
+          path: artifacts/qa/docfx-browser
+          retention-days: 7
+          if-no-files-found: ignore

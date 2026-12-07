@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "TEKlocity.VisualReports.Engine": {
+        "type": "Direct",
+        "requested": "[1.1.0-preview.2, 1.1.0-preview.2]",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "eDyHgAtmK5ExVKgZSly9RJJUxbywX4WVAdgWUpNogm0mID7ZQtdRvql855FAxEHg9N4DSdBc7EQkzNrPHMLQBw==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Charts": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Core": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Preview.WinForms": {
+        "type": "Direct",
+        "requested": "[1.1.0-preview.2, 1.1.0-preview.2]",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "kXaBdXgzQwvyYJglyV2BvYADWn6bi3u2TySADj5QsoO9f6/i5FhhVS4eAEY1Ttm1oe9Mg1mZGUii1PIWPWb5+w==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Pdf": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Printing.Windows": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Rendering.Skia": "1.1.0-preview.2"
+        }
+      },
+      "SkiaSharp": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "53NOSUZ1Us+91Sm0uCkIivh/k7jOowRErZT2sIWwPFN9mLUvdxnE6rS4sWo4255+Rd2MWUSF+j0NMZHD6Cke+Q==",
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4"
+        }
+      },
+      "SkiaSharp.NativeAssets.Linux": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "UAyVzbqNfZsZbKbzj68zXLyUyF/SbTKmzTfOO6qDu++dtIUMMTzPBe8oOuzU/DiewpfKoUUlOSsJmqWc6blxBw=="
+      },
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "fgBOWEqbY012x7gMfJU4ezgz6dfhJb30Z6YdW35h85Zoe39+a8YNbAAwL29ihPfWoppg5AjvyKNzD1oCvlqWwA=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg=="
+      },
+      "TEKlocity.VisualReports.Charts": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "TbzeQLMtAfv/jp0nKLkecgXnF6SsivxcKsHaRvcHQh3F5+it5zj4vdVrBZ5OP5OEvJunKfvTylytVsLHLNzoHQ==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Core": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Core": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "C+vQ87tkBwHNGgO7tgStwzkrRBbYJRjeCr+RD8J+6bF15skDzNdq0saTcS9U0JZTlBet+aF2cu5tDf3F2W4IMQ=="
+      },
+      "TEKlocity.VisualReports.Pdf": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "3e/9iWg+fC/QTglxswgxiP1wW1sDeUCdxA8jgBskzqxuJSlLnN4z6Y3aaygde/nVChzMvsjHaFom4oSZtgqdMA==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Printing.Windows": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "27Oir2skyLWFC/nBnIXD5+SknbTn1D1xCCuSBbUMViof9q3zn0Jf94aseGjcR/4biTQKDkHmRvmvQv6mIFz/Tw==",
+        "dependencies": {
+          "TEKlocity.VisualReports.Engine": "1.1.0-preview.2",
+          "TEKlocity.VisualReports.Rendering.Skia": "1.1.0-preview.2"
+        }
+      },
+      "TEKlocity.VisualReports.Rendering.Skia": {
+        "type": "Transitive",
+        "resolved": "1.1.0-preview.2",
+        "contentHash": "n3aHy3sY8oSpJ6ZMFQB3bDUdw9//wyKfRRaXs1cKFGkRz3eqoRAu9ZYT+VIcz5ccH35kVdLSxyjVKZRTlpyobw==",
+        "dependencies": {
+          "SkiaSharp": "3.119.4",
+          "SkiaSharp.NativeAssets.Linux": "3.119.4",
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4",
+          "TEKlocity.VisualReports.Engine": "1.1.0-preview.2"
+        }
+      }
+    }
+  }
+}
