@@ -1,20 +1,24 @@
 name: Visual Reports Windows build and regression gate
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: visualreports-private-qualification
+  cancel-in-progress: false
 jobs:
   windows-compile-and-test:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Verify installer identity and offline source license notices (not publication clearance)
@@ -26,10 +30,11 @@ jobs:
         run: .\windows\Run-Online-Dependency-Audit.ps1
       - name: Preserve security evidence, including failed audit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: visual-reports-nuget-audit
           path: artifacts/qa/online-nuget-audit-*
+          retention-days: 7
           if-no-files-found: warn
       - name: Build desktop and headless solutions with warnings as errors
         run: |
@@ -61,10 +66,11 @@ jobs:
             }
           }
       - name: Upload PDF evidence for manual inspection
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: visual-reports-windows-pdfs
           path: artifacts/examples/*.pdf
+          retention-days: 7
       - name: Fail-closed published Windows binary and attribution closure (not release approval)
         shell: pwsh
         run: |
@@ -88,15 +94,16 @@ jobs:
           python tools/generate_nuget_sbom.py src/VisualReports.Designer.Avalonia/obj/project.assets.json artifacts/qa/sbom
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/generate_nuget_sbom.py samples/PrintPreview/obj/project.assets.json artifacts/qa/sbom
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: private-windows-nuget-graph-sboms
           path: artifacts/qa/sbom/
           retention-days: 7
       - name: Retain Windows binary attribution evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: visual-reports-private-payload-attribution
           path: artifacts/qa/windows-payload-preflight.json
+          retention-days: 7
           if-no-files-found: warn

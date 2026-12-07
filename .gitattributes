@@ -1,0 +1,11 @@
+# Preserve binary assets; no normalization of existing text files.
+*.pdf binary
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.nupkg binary
+*.dll binary
+*.exe binary
