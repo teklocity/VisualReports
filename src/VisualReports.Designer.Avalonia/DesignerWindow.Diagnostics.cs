@@ -953,7 +953,21 @@ public sealed partial class DesignerWindow
         var commands = scrolling.GetVisualDescendants().OfType<Button>().ToArray();
         if (commands.Length != 19 ||
             commands.Any(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button))))
-            throw new InvalidOperationException("A toolbar command lost its button or UIA accessible name.");
+        {
+            // Preserve the original fail-closed predicate. Report the actual visual
+            // inventory so hosted failures distinguish missing commands, unnamed
+            // controls and framework/template descendants without assuming a cause.
+            var inventory = string.Join(Environment.NewLine, commands.Select((button, index) =>
+                $"  [{index}] {button.GetType().Name}; name='{AutomationProperties.GetName(button) ?? "<null>"}'; " +
+                $"parent={button.GetVisualParent()?.GetType().Name ?? "<none>"}; " +
+                $"visible={button.IsVisible}; bounds={button.Bounds}"));
+            throw new InvalidOperationException(
+                $"A toolbar command lost its button or UIA accessible name. Expected 19 visual buttons; " +
+                $"actual={commands.Length}; unnamed={commands.Count(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button)))}; " +
+                $"toolbar={toolbar.Bounds}; strip={strip.Bounds}; extent={scrolling.Extent}; viewport={scrolling.Viewport}; " +
+                $"runtime={RuntimeInformation.FrameworkDescription}; OS={RuntimeInformation.OSDescription}." +
+                Environment.NewLine + inventory);
+        }
         if (_toolbarPrimaryCaptions.Count != 7 || _toolbarInsertCaptions.Count != 6)
             throw new InvalidOperationException("Toolbar caption inventory does not match 7 primary and 6 insert tools.");
         var originalWidth = Width;
