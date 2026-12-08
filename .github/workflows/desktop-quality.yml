@@ -55,10 +55,10 @@ jobs:
         run: dotnet tests/VisualReports.Printing.Tests/bin/Release/net10.0/VisualReports.Printing.Tests.dll
       - name: Validate experimental Unicode PDF rendering
         run: dotnet tests/VisualReports.Skia.Tests/bin/Release/net10.0/VisualReports.Skia.Tests.dll
+      - name: Validate reporting engine compatibility baseline
+        run: dotnet build VisualReports.slnx -c Release --warnaserror && dotnet tests/VisualReports.SelfTests/bin/Release/net10.0/VisualReports.SelfTests.dll
       - name: Run Unicode typography example when platform fonts are available
         run: |
           mkdir -p artifacts/examples
           dotnet "samples/UnicodeTypography/bin/Release/net10.0/VisualReports.Example.UnicodeTypography.dll" artifacts/examples/UnicodeTypography.pdf
           test -s artifacts/examples/UnicodeTypography.pdf
-      - name: Validate reporting engine compatibility baseline
-        run: dotnet build VisualReports.slnx -c Release --warnaserror && dotnet tests/VisualReports.SelfTests/bin/Release/net10.0/VisualReports.SelfTests.dll
