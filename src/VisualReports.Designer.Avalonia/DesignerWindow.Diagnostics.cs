@@ -950,24 +950,35 @@ public sealed partial class DesignerWindow
             throw new InvalidOperationException("Responsive toolbar lost its grouped command layout.");
         if (scrolling.Content is not StackPanel strip || strip.Children.Count != 4)
             throw new InvalidOperationException("FILE/EDIT/INSERT/TEXT command groups were changed or removed.");
-        var commands = scrolling.GetVisualDescendants().OfType<Button>().ToArray();
-        if (commands.Length != 19 ||
-            commands.Any(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button))))
+        // Scope command enumeration to the actual content, not the ScrollViewer's
+        // visual tree: its template can realize additional named scrollbar buttons.
+        // A scrollbar RepeatButton is not a FILE/EDIT/INSERT/TEXT command.
+        Button[] ReadCommands(string phase)
         {
-            // Preserve the original fail-closed predicate. Report the actual visual
-            // inventory so hosted failures distinguish missing commands, unnamed
-            // controls and framework/template descendants without assuming a cause.
-            var inventory = string.Join(Environment.NewLine, commands.Select((button, index) =>
-                $"  [{index}] {button.GetType().Name}; name='{AutomationProperties.GetName(button) ?? "<null>"}'; " +
-                $"parent={button.GetVisualParent()?.GetType().Name ?? "<none>"}; " +
-                $"visible={button.IsVisible}; bounds={button.Bounds}"));
-            throw new InvalidOperationException(
-                $"A toolbar command lost its button or UIA accessible name. Expected 19 visual buttons; " +
-                $"actual={commands.Length}; unnamed={commands.Count(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button)))}; " +
-                $"toolbar={toolbar.Bounds}; strip={strip.Bounds}; extent={scrolling.Extent}; viewport={scrolling.Viewport}; " +
-                $"runtime={RuntimeInformation.FrameworkDescription}; OS={RuntimeInformation.OSDescription}." +
-                Environment.NewLine + inventory);
+            var groups = strip.Children.Select(group => group.GetVisualDescendants()
+                .OfType<Button>().ToArray()).ToArray();
+            var found = strip.GetVisualDescendants().OfType<Button>().ToArray();
+            var expectedCounts = new[] { 4, 3, 6, 6 };
+            if (found.Length != 19 || !groups.Select(group => group.Length).SequenceEqual(expectedCounts) ||
+                found.Any(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button))) ||
+                found.Select(AutomationProperties.GetName).Distinct(StringComparer.Ordinal).Count() != 19)
+            {
+                var inventory = string.Join(Environment.NewLine, found.Select((button, index) =>
+                    $"  [{index}] {button.GetType().Name}; name='{AutomationProperties.GetName(button) ?? "<null>"}'; " +
+                    $"parent={button.GetVisualParent()?.GetType().Name ?? "<none>"}; " +
+                    $"visible={button.IsVisible}; bounds={button.Bounds}"));
+                throw new InvalidOperationException(
+                    $"A toolbar command lost its button or UIA accessible name at {phase}. Expected 19 content buttons; " +
+                    $"actual={found.Length}; unnamed={found.Count(button => string.IsNullOrWhiteSpace(AutomationProperties.GetName(button)))}; " +
+                    $"group counts={string.Join(",", groups.Select(group => group.Length))}; expected=4,3,6,6; " +
+                    $"toolbar={toolbar.Bounds}; strip={strip.Bounds}; extent={scrolling.Extent}; viewport={scrolling.Viewport}; " +
+                    $"runtime={RuntimeInformation.FrameworkDescription}; OS={RuntimeInformation.OSDescription}." +
+                    Environment.NewLine + inventory);
+            }
+            return found;
         }
+        var commands = ReadCommands("initial layout");
+        var commandNames = commands.Select(AutomationProperties.GetName).ToArray();
         if (_toolbarPrimaryCaptions.Count != 7 || _toolbarInsertCaptions.Count != 6)
             throw new InvalidOperationException("Toolbar caption inventory does not match 7 primary and 6 insert tools.");
         var originalWidth = Width;
@@ -977,6 +988,10 @@ public sealed partial class DesignerWindow
             {
                 Width = width;
                 UpdateLayout();
+                var currentCommands = ReadCommands($"{width} DIP");
+                if (!currentCommands.SequenceEqual(commands) ||
+                    !currentCommands.Select(AutomationProperties.GetName).SequenceEqual(commandNames))
+                    throw new InvalidOperationException($"Toolbar command identity or accessible name changed at {width} DIP.");
                 var actual = toolbar.Bounds.Width;
                 var stacked = actual < 1400;
                 var expectedRow = stacked ? 1 : 0;
