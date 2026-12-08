@@ -7,7 +7,8 @@ an ephemeral feed. Existing committed qualified locks are NOT rewritten. A separ
 Offline review disables live advisory fetch only when explicitly requested, and is
 never a security PASS. Only run native WinForms pack on Windows.
 """
-import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, time
+from contextlib import contextmanager
 from pathlib import Path
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,6 +21,33 @@ CONSUMERS=['samples/NuGetSdkHeadlessStable','samples/NuGetAvaloniaPreviewStable'
 def execute(args, env=None, cwd=ROOT, timeout=300):
     print('+', ' '.join(map(str,args)),flush=True)
     subprocess.run([str(x) for x in args],cwd=cwd,env=env,check=True,timeout=timeout)
+
+def isolated_build_env():
+    """Keep build-only processes from retaining the disposable NuGet cache."""
+    env=os.environ.copy()
+    # Avalonia.BuildServices 11.3.2 documents this build-time telemetry opt-out.
+    env['AVALONIA_TELEMETRY_OPTOUT']='1'
+    env['MSBUILDDISABLENODEREUSE']='1'
+    env['DOTNET_CLI_USE_MSBUILD_SERVER']='0'
+    env['UseSharedCompilation']='false'
+    return env
+
+@contextmanager
+def isolated_workspace():
+    """Retry transient Windows file locks; never report success with failed cleanup."""
+    workspace=tempfile.TemporaryDirectory(prefix='vr-sdk-ci-')
+    try:
+        yield Path(workspace.name)
+    finally:
+        for attempt in range(6):
+            try:
+                workspace.cleanup()
+                break
+            except PermissionError as exc:
+                if not WIN or getattr(exc,'winerror',None) not in (5,32,33) or attempt==5:
+                    raise
+                print(f'Workspace cleanup retry {attempt+1}/5: {exc}',flush=True)
+                time.sleep(2**attempt)
 
 def compare_locks(old,new):
     """Allow only contentHash delta for freshly packed first-party CI bytes."""
@@ -55,8 +83,8 @@ def main():
     evidence=a.evidence.resolve();evidence.mkdir(parents=True,exist_ok=True)
     audit=['-p:NuGetAudit=false'] if a.offline_review else ['-p:NuGetAudit=true','-p:NuGetAuditMode=all','-p:NuGetAuditLevel=low','-p:TreatWarningsAsErrors=true']
     if a.offline_review:print('OFFLINE REVIEW ONLY — no current advisory clearance',flush=True)
-    with tempfile.TemporaryDirectory(prefix='vr-sdk-ci-') as tmp:
-        t=Path(tmp);feed=t/'feed';feed.mkdir();cfg=t/'NuGet.Config';env=os.environ.copy()
+    with isolated_workspace() as t:
+        feed=t/'feed';feed.mkdir();cfg=t/'NuGet.Config';env=isolated_build_env()
         # Fresh candidate builds/restores have a private cache. For an explicitly
         # offline frozen review, the caller may supply an already populated cache.
         if not (a.frozen_feed and a.offline_review):env['NUGET_PACKAGES']=str(t/'packages')
@@ -106,6 +134,6 @@ def main():
             output=a.candidate_feed_output.resolve();output.mkdir(parents=True,exist_ok=False)
             for package in feed.glob('*.nupkg'):shutil.copy2(package,output/package.name)
             (output/'SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(output.glob('*.nupkg'))))
-        print('PASS: isolated package inventory and consumer checks; no artifact publication or signing approval',flush=True)
+    print('PASS: isolated package inventory, consumer checks and workspace cleanup; no artifact publication or signing approval',flush=True)
 
 if __name__=='__main__':main()
