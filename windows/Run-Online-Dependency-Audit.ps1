@@ -56,7 +56,7 @@ try {
             if (-not (Test-Path -LiteralPath $path)) {throw "Missing audit target: $path"}
             $restoreArgs = @('restore', $path, '--configfile', $config, '--force-evaluate',
                 '-p:NuGetAudit=true', '-p:NuGetAuditMode=all', '-p:NuGetAuditLevel=low', '--verbosity', 'normal')
-            if ($target.runtime) {$restoreArgs += @('-r', $target.runtime)}
+            if ($target.runtime) {$restoreArgs += @('-r', $target.runtime, '-p:SelfContained=true')}
             $log=Join-Path $evidence "$name.restore.log"
             & dotnet @restoreArgs *> $log
             if ($LASTEXITCODE -ne 0) {throw "Audit restore failed for $name; inspect $log"}

@@ -34,7 +34,59 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def verify(root: Path, publish_root: Path, installed_root: Path | None = None) -> dict:
+RUNTIME_PROJECTS = {
+    'Designer': 'src/VisualReports.Designer.Avalonia',
+    'Dashboard': 'samples/PrintPreview',
+}
+
+
+def verify_serviced_runtime(root: Path, folder: Path, app: str, version: str) -> dict:
+    """Check actual self-contained runtime metadata and native file fingerprints.
+
+    A version match does not independently authenticate Microsoft package archives.
+    The restore graph and file hashes are retained for subsequent provenance review.
+    """
+    name = APPS[app]
+    config_path = folder / (name + '.runtimeconfig.json')
+    assets_path = root / RUNTIME_PROJECTS[app] / 'obj/project.assets.json'
+    config = json.loads(config_path.read_text(encoding='utf-8-sig'))['runtimeOptions']
+    frameworks = config['includedFrameworks']
+    if config.get('tfm') != 'net10.0' or 'framework' in config or 'frameworks' in config:
+        raise ValueError('Expected self-contained net10.0 runtime configuration')
+    if not isinstance(frameworks, list) or not frameworks:
+        raise ValueError('Missing self-contained includedFrameworks')
+    actual = {f['name']: f['version'] for f in frameworks}
+    if len(actual) != len(frameworks) or actual.get('Microsoft.NETCore.App') != version or any(v != version for v in actual.values()):
+        raise ValueError(f'Unexpected included framework versions: {actual}; expected {version}')
+    assets = json.loads(assets_path.read_text(encoding='utf-8-sig'))
+    if not any(k.endswith('/win-x64') for k in assets['targets']):
+        raise ValueError('Published restore graph lacks win-x64 target')
+    downloads = assets['project']['frameworks']['net10.0'].get('downloadDependencies', [])
+    packs = {}
+    for dep in downloads:
+        pack = dep['name']
+        if pack.lower().startswith('microsoft.') and pack.lower().endswith('.app.runtime.win-x64'):
+            if pack.lower() in packs:
+                raise ValueError(f'Duplicate runtime pack {pack}')
+            parts = dep['version'].strip().removeprefix('[').removesuffix(']').split(',')
+            if not dep['version'].startswith('[') or not dep['version'].endswith(']') or len(parts) != 2 or any(p.strip() != version for p in parts):
+                raise ValueError(f'Unexpected runtime pack version {pack}: {dep["version"]}; expected exact {version}')
+            packs[pack.lower()] = dep['version']
+    if 'microsoft.netcore.app.runtime.win-x64' not in packs:
+        raise ValueError('Missing resolved Microsoft.NETCore.App win-x64 runtime pack')
+    hashes = {}
+    for file in ('coreclr.dll', 'hostfxr.dll', 'hostpolicy.dll', 'System.Private.CoreLib.dll'):
+        path = folder / file
+        if not path.is_file() or not path.stat().st_size:
+            raise ValueError(f'Missing published runtime file: {file}')
+        hashes[file] = {'size': path.stat().st_size, 'sha256': sha256(path)}
+    return {'expected_version': version, 'included_frameworks': actual,
+            'runtime_packs': packs, 'runtime_files': hashes,
+            'runtimeconfig_sha256': sha256(config_path), 'restore_assets_sha256': sha256(assets_path),
+            'scope': 'Published runtime metadata and native file fingerprints; package signature and installed payload provenance separate'}
+
+
+def verify(root: Path, publish_root: Path, installed_root: Path | None = None, runtime_version: str | None = None) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     apps: dict[str, dict] = {}
@@ -70,6 +122,11 @@ def verify(root: Path, publish_root: Path, installed_root: Path | None = None) -
                 errors.append(f'{app} missing {binary.name} (not an actual publish output)')
             else:
                 entry['files'][binary.name] = {'size': binary.stat().st_size, 'sha256': sha256(binary)}
+        if runtime_version is not None:
+            try:
+                entry['serviced_runtime'] = verify_serviced_runtime(root, folder, app, runtime_version)
+            except (OSError, ValueError, KeyError, TypeError, UnicodeError, AttributeError) as exc:
+                errors.append(f'{app} serviced runtime verification failed: {exc}')
         depfile = folder / (name + '.deps.json')
         if depfile.is_file():
             try:
@@ -145,8 +202,9 @@ def main() -> int:
     parser.add_argument('--publish-root', type=Path, default=ROOT / 'artifacts/installer/publish')
     parser.add_argument('--installed-root', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/qa/windows-payload-preflight.json')
+    parser.add_argument('--runtime-version', help='Require exact self-contained Windows runtime and resolved pack versions')
     args = parser.parse_args()
-    result = verify(ROOT, args.publish_root, args.installed_root)
+    result = verify(ROOT, args.publish_root, args.installed_root, args.runtime_version)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     print('Windows published-payload preflight:', result['status'])

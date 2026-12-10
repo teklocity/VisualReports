@@ -106,6 +106,7 @@ def main():
         execute(['dotnet','run','--project','tools/VisualReports.PackageVerifier','-c','Release',f'-p:RestoreConfigFile={cfg}',*audit,'--',feed,ROOT,VERSION,*(['--include-winforms'] if 'Preview.WinForms' in parts else [])],env)
         (evidence/'package-fingerprints.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(feed.glob('*.nupkg'))},indent=2))
         shutil.copyfile(ROOT/'Directory.Build.props',t/'Directory.Build.props')
+        shutil.copyfile(ROOT/'global.json',t/'global.json')
         for i,rel in enumerate(CONSUMERS):
             source=ROOT/rel;dest=t/f'consumer-{i}';dest.mkdir();
             for f in source.iterdir():

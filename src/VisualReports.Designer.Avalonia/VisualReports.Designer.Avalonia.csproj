@@ -19,4 +19,7 @@
     <ProjectReference Include="../VisualReports.Samples/VisualReports.Samples.csproj" />
     <ProjectReference Include="../VisualReports.Preview.Avalonia/VisualReports.Preview.Avalonia.csproj" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'true'">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+  </PropertyGroup>
 </Project>

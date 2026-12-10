@@ -9,7 +9,7 @@ concurrency:
 jobs:
   full-reference:
     if: github.ref == 'refs/heads/main'
-    runs-on: windows-latest
+    runs-on: windows-2025-vs2026
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -17,7 +17,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.405'
+          skip-lts-prepass: true
+      - name: Verify exact SDK selection and record environment
+        shell: pwsh
+        run: |
+          if ((dotnet --version).Trim() -ne '10.0.405' -or $LASTEXITCODE -ne 0) { throw 'Unexpected .NET SDK' }
+          dotnet --info
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -69,7 +75,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.405'
+          skip-lts-prepass: true
+      - name: Verify exact SDK selection and record environment
+        shell: bash
+        run: |
+          test "$(dotnet --version)" = "10.0.405"
+          dotnet --info
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'

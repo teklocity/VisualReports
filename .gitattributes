@@ -1,4 +1,5 @@
-# Preserve binary assets; no normalization of existing text files.
+# Preserve exact committed bytes on all checkout platforms.
+* -text
 *.pdf binary
 *.png binary
 *.ico binary

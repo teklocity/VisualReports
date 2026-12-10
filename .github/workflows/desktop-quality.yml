@@ -9,7 +9,7 @@ concurrency:
 jobs:
   verify-desktop:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,7 +23,13 @@ jobs:
         run: python tools/verify_release_sample_assets.py
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.405'
+          skip-lts-prepass: true
+      - name: Verify exact SDK selection and record environment
+        shell: bash
+        run: |
+          test "$(dotnet --version)" = "10.0.405"
+          dotnet --info
       - name: Validate Visual Reports application icon assets
         run: python tools/check_icon_assets.py
       - name: Compile desktop and library solution with XML API comments

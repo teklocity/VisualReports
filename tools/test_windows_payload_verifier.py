@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from verify_windows_payload import verify, APPS, LEGAL, ROOT
+from verify_windows_payload import verify, verify_serviced_runtime, APPS, LEGAL, ROOT, RUNTIME_PROJECTS
 
 
 def create_fake(root: Path, publish: Path, installed: Path) -> None:
@@ -60,6 +60,30 @@ def run() -> int:
         passed += 1
         assert verify(ROOT, Path(tmp) / 'not-published')['status'] == 'FAIL_BLOCKED'
         passed += 1
+    # Exercise the new runtime gate on synthetic metadata matching real publish shape.
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        app = 'Designer'; name = APPS[app]; folder = root / 'publish' / app; folder.mkdir(parents=True)
+        assets = root / RUNTIME_PROJECTS[app] / 'obj/project.assets.json'; assets.parent.mkdir(parents=True)
+        config = folder / (name + '.runtimeconfig.json')
+        version = '10.0.16'
+        def fixture():
+            config.write_text(json.dumps({'runtimeOptions': {'tfm':'net10.0', 'includedFrameworks':[{'name':'Microsoft.NETCore.App','version':version}]}}))
+            assets.write_text(json.dumps({'targets': {'net10.0/win-x64': {}}, 'project': {'frameworks': {'net10.0': {'downloadDependencies': [{'name':'Microsoft.NETCore.App.Runtime.win-x64','version':f'[{version}, {version}]'}, {'name':'Microsoft.WindowsDesktop.App.Runtime.win-x64','version':f'[{version}, {version}]'}]}}}}))
+            for file in ('coreclr.dll','hostfxr.dll','hostpolicy.dll','System.Private.CoreLib.dll'):
+                (folder/file).write_bytes(b'SYNTHETIC NOT EXECUTABLE')
+        def rejects():
+            try:
+                verify_serviced_runtime(root, folder, app, version)
+            except (ValueError, KeyError, OSError):
+                return
+            raise AssertionError('Runtime verifier accepted an invalid fixture')
+        fixture(); assert verify_serviced_runtime(root, folder, app, version)['expected_version']==version; passed += 1
+        config.write_text(config.read_text().replace(version,'10.0.10')); rejects(); passed += 1
+        fixture(); config.write_text(config.read_text().replace('includedFrameworks','frameworks')); rejects(); passed += 1
+        fixture(); assets.write_text(assets.read_text().replace(version,'10.0.10')); rejects(); passed += 1
+        fixture(); assets.write_text(assets.read_text().replace('Microsoft.NETCore.App.Runtime.win-x64','Unknown')); rejects(); passed += 1
+        fixture(); (folder/'coreclr.dll').unlink(); rejects(); passed += 1
     print(f'Windows payload verifier fail-closed tests: {passed}/{passed} PASS (synthetic fixtures; NOT native publish proof)')
     return passed
 
