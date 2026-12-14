@@ -1,5 +1,11 @@
 # Visual Reports 1.0.0 — private release candidate (November 30)
 
+**Historical November 30 procedure — not the serviced 1.0.0 closure build.** For the
+December 10 serviced baseline and its reviewed packaging successor, use the committed
+`windows/Build-VisualReportsServicedInstaller.ps1` procedure in `installer/README.md`.
+The installed verifier remains applicable to the new generated manifests. Retain this
+historical procedure for the exact candidate it originally covered.
+
 Windows-only delta build; .NET 10 and existing Inno Setup 7/6.3+ installation required. Extract outer ZIP to a new short directory, e.g. `C:\VR-Release`. Leave Source.zip intact. The original project repository and previous production installer are not touched. No public release, signing, package promotion, automatic installation or printing.
 
 Open PowerShell in this directory. Confirm `Test-Path .\Run-Release-Candidate.ps1`, `Test-Path .\Source.zip`, and `@(Get-ChildItem .\PrivateFeed\*.nupkg).Count` return True, True, 8. Then execute `.\Run-Release-Candidate.ps1`. The script verifies source/package hashes, re-audits the actual shipping graphs online, builds the private installer, checks staged dependency and all five public-data payload files, and compiles/runs the corrected native WinForms sample for each new report. Those two automated smoke windows close automatically. It also prepares the previously qualified package-only hosts for outstanding manual accessibility checks. No printer or PDF dialogs should appear in this automated run; stop if they do. Upload `VisualReports-1.0.0-Release-Results-*.zip` even on failure. The installer stays on your PC; the script records its path and hash. Do not use an older kit or run old print/lifecycle checks again.

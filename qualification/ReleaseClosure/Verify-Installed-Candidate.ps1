@@ -26,6 +26,20 @@ $legal['Legal/vendor-inventory.json']='third_party/licenses/vendor-inventory.jso
 $legal['Legal/VENDOR-NOTICE-SUPPLEMENT.md']='third_party/VENDOR-NOTICE-SUPPLEMENT.md'
 foreach($file in @(Get-ChildItem -LiteralPath (Join-Path $source 'third_party/licenses/vendor') -File)){$legal['Legal/Vendor/'+$file.Name]='third_party/licenses/vendor/'+$file.Name}
 foreach($f in $legal.Keys){$hash=(Get-FileHash -LiteralPath (Join-Path $source $legal[$f]) -Algorithm SHA256).Hash;$rows+=Check-File (Join-Path $root $f) $hash}
+# New serviced builds additionally supply a complete legal payload inventory. Old
+# evidence without this manifest retains its historical verification scope.
+$legalManifest=Join-Path $results 'legal-payload.csv'
+if(Test-Path -LiteralPath $legalManifest -PathType Leaf){
+    $expectedLegal=@(Import-Csv -LiteralPath $legalManifest)
+    if(!$expectedLegal.Count -or @($expectedLegal.File | Sort-Object -Unique).Count -ne $expectedLegal.Count){throw 'Empty or duplicate legal payload manifest'}
+    if(@(Compare-Object ($legal.Keys | Sort-Object) ($expectedLegal.File | Sort-Object)).Count -ne 0){throw 'Staged legal manifest differs from source mapping'}
+    foreach($r in $expectedLegal){
+        if((Get-FileHash -LiteralPath (Join-Path $source $legal[$r.File]) -Algorithm SHA256).Hash -ne $r.Hash){throw "Staged legal hash differs from source: $($r.File)"}
+    }
+    $actualLegal=@(Get-ChildItem -LiteralPath (Join-Path $root 'Legal') -File -Recurse -Force | ForEach-Object {$_.FullName.Substring($root.Length+1).Replace('\','/')})
+    $expectedLegalPaths=@($expectedLegal.File | Where-Object {$_ -like 'Legal/*'})
+    if(@(Compare-Object ($expectedLegalPaths | Sort-Object) ($actualLegal | Sort-Object)).Count -ne 0){throw 'Missing or extra installed Legal files'}
+}
 # Data/attribution bytes already covered by the complete per-app staged file manifests above.
 # Do not assume a shared public-data-payload.csv exists in every qualification kit.
 $rows | Export-Csv (Join-Path $results 'installed-file-verification.csv') -NoTypeInformation

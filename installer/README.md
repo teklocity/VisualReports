@@ -2,7 +2,42 @@
 
 This directory contains the **Windows setup project** and build integration for Visual Reports v1.0. It is included in the complete `.slnx` solution as an *installer solution item*, not as a .NET project. The installer is an **unapproved, unsigned, private engineering artifact** until the product owner closes the manual release, license and asset-provenance gates.
 
-## Build the setup EXE on a Windows development computer
+## Serviced 1.0.0 release-closure build (authoritative Git source)
+
+Use `windows/Build-VisualReportsServicedInstaller.ps1` from the reviewed, committed
+private repository tree. It requires Windows x64, Git, Python 3.11+, the exact local
+Windows SDK ZIP 10.0.405 and an existing Inno Setup 6.3+ (6.x) or 7.x compiler.
+Automatic selection prefers and requires the historically qualified 6.7.3; use
+`-ISCC` with a full path to explicitly choose another supported compiler (including
+7.1.1). Compiler availability, version and SHA-256 are checked before SDK extraction;
+there is no silent upgrade or installation. The SDK is verified and extracted
+side-by-side, not installed. The owner-supplied external reference directory contains
+only the accepted December 10 hosted SBOM/preflight JSONs, expected package archive
+fingerprints, and December 11 verified SDK legal documents. Their hashes are pinned
+in the script. Retain that directory with private release evidence, not in Git.
+
+```powershell
+powershell.exe -NoProfile -File .\windows\Build-VisualReportsServicedInstaller.ps1 `
+    -ReferenceRoot '<external verified reference directory>' `
+    -ExpectedTree '<reviewed 40-character Git tree hash>'
+```
+
+The reviewed tree hash is provided with the release delivery. The script requires a
+clean tracked checkout descended from the qualified December 10 commit; it exports
+and verifies every committed Git blob in an isolated workspace. It uses the existing
+five-scope online audit, two self-contained publishes without a duplicate restore,
+source/payload verifiers, existing Inno definition and source-controlled attribution
+helper. Exact Microsoft notices are staged in `Runtime-Legal` under each application,
+then included by the existing recursive installer mapping. Final legal adequacy is
+still an owner decision. The build binds its generated manifests, logs and unsigned
+installer hash to the actual Git commit/tree. The historical December 1 installer
+is never overwritten. No package creation, remote operations, installation, signing,
+or distribution is performed. Native installed acceptance remains separate.
+
+The older command below remains a private development/historical build mechanism;
+it does **not** satisfy the serviced release closure provenance and attribution gate.
+
+## Build the setup EXE on a Windows development computer (legacy private development)
 
 Requirements on the **build** computer:
 

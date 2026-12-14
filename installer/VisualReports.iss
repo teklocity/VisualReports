@@ -1,5 +1,5 @@
 ; TEKlocity Visual Reports - private Windows x64 setup definition.
-; Build only after publishing BOTH applications with windows\Build-Windows-Setup.cmd.
+; Serviced closure: windows\Build-VisualReportsServicedInstaller.ps1 publishes both applications and stages runtime attribution.
 ; Do not distribute publicly until the licensing, asset-provenance and release gates close.
 ; Built with Inno Setup 7.x or Inno Setup 6.3+; Windows-native compilation remains a release gate.
 
