@@ -9,8 +9,16 @@ private repository tree. It requires Windows x64, Git, Python 3.11+, the exact l
 Windows SDK ZIP 10.0.405 and an existing Inno Setup 6.3+ (6.x) or 7.x compiler.
 Automatic selection prefers and requires the historically qualified 6.7.3; use
 `-ISCC` with a full path to explicitly choose another supported compiler (including
-7.1.1). Compiler availability, version and SHA-256 are checked before SDK extraction;
-there is no silent upgrade or installation. The SDK is verified and extracted
+7.1.1). `-Python` accepts a full path to a functioning Python 3.11+ interpreter;
+normal discovery checks installed runtimes, including launcher/manager listings,
+and skips generic Microsoft Store shortcuts. The common `Invoke-ServicedPreflight.ps1`
+validates actual Python execution, compiler engine version via an Inno no-output
+probe (not PE version metadata), exact SDK/reference hashes, build volume capacity,
+and the NuGet service indices before SDK extraction. The external APPLY operation
+uses these same helpers before any patch/commit and pushes only after a successful
+private installer build. The capacity estimate is a conservative minimum; service
+connectivity is not a replacement for the actual online audit. No silent upgrade
+or installation. The SDK is verified and extracted
 side-by-side, not installed. The owner-supplied external reference directory contains
 only the accepted December 10 hosted SBOM/preflight JSONs, expected package archive
 fingerprints, and December 11 verified SDK legal documents. Their hashes are pinned
@@ -30,7 +38,7 @@ source/payload verifiers, existing Inno definition and source-controlled attribu
 helper. Exact Microsoft notices are staged in `Runtime-Legal` under each application,
 then included by the existing recursive installer mapping. Final legal adequacy is
 still an owner decision. The build binds its generated manifests, logs and unsigned
-installer hash to the actual Git commit/tree. The historical December 1 installer
+installer hash to the actual Git commit/tree. The actual compiler banner must match the preflight engine, and the installer must be unsigned. The historical December 1 installer
 is never overwritten. No package creation, remote operations, installation, signing,
 or distribution is performed. Native installed acceptance remains separate.
 

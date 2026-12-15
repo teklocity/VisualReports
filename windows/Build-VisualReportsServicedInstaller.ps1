@@ -4,7 +4,8 @@ param(
  [Parameter(Mandatory=$true)][string]$ReferenceRoot,
  [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{40}$')][string]$ExpectedTree,
  [string]$SdkArchive = "$HOME\Downloads\dotnet-sdk-10.0.405-win-x64-recovery.zip",
- [string]$ISCC = ""
+ [string]$ISCC = "",
+ [string]$Python = ""
 )
 $ErrorActionPreference='Stop'
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
@@ -37,43 +38,21 @@ try {
  $ReferenceRoot=(Resolve-Path -LiteralPath $ReferenceRoot).Path
  $SdkArchive=(Resolve-Path -LiteralPath $SdkArchive).Path
  $git=(Get-Command git.exe -ErrorAction Stop).Source
- $py=(Get-Command python.exe -ErrorAction Stop).Source
- Run-Logged 'python-version' $py @('-c','import sys; assert sys.version_info >= (3,11), sys.version; print(sys.version)')
  $commit=(& $git -C $repo rev-parse HEAD); if($LASTEXITCODE -ne 0){throw 'Cannot resolve committed source'}
  $tree=(& $git -C $repo rev-parse 'HEAD^{tree}'); if($LASTEXITCODE -ne 0 -or $tree -ne $ExpectedTree){throw "Reviewed source tree mismatch: $tree"}
  & $git -C $repo merge-base --is-ancestor b5dab75431cfa791d7bc61e70785c14863a0a4cb $commit
  if($LASTEXITCODE -ne 0){throw 'Commit is not descended from the December 10 qualified source'}
  $dirty=@(& $git -C $repo status --porcelain --untracked-files=no); if($LASTEXITCODE -ne 0 -or $dirty.Count){throw 'Tracked worktree/index must be clean'}
  [ordered]@{Commit=$commit;Tree=$tree;QualifiedParent='b5dab75431cfa791d7bc61e70785c14863a0a4cb';ReferenceRoot=$ReferenceRoot} | ConvertTo-Json | Set-Content (Join-Path $results 'source-identity.json') -Encoding UTF8
- # Prefer the previously qualified compiler; never silently switch major/toolchain versions.
- $explicitCompiler = ![string]::IsNullOrWhiteSpace($ISCC)
- if($explicitCompiler){
-  if(!(Test-Path -LiteralPath $ISCC -PathType Leaf)){throw "Specified ISCC not found: $ISCC"}
-  $ISCC=(Resolve-Path -LiteralPath $ISCC).Path
- }else{
-  $roots=@($env:LOCALAPPDATA,$env:ProgramFiles,${env:ProgramFiles(x86)},$env:ProgramW6432) | Where-Object {$_}
-  $candidates=@()
-  if($env:LOCALAPPDATA){$candidates+=Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'}
-  foreach($root in $roots){$candidates+=Join-Path $root 'Inno Setup 6\ISCC.exe'}
-  $candidates+=@(Get-Command ISCC.exe -CommandType Application -All -ErrorAction SilentlyContinue | ForEach-Object {$_.Source})
-  $ISCC=$null
-  foreach($candidate in ($candidates | Select-Object -Unique)){
-   if(Test-Path -LiteralPath $candidate -PathType Leaf){
-    $v=(Get-Item -LiteralPath $candidate).VersionInfo
-    if($v.FileMajorPart -eq 6 -and $v.FileMinorPart -eq 7 -and $v.FileBuildPart -eq 3){$ISCC=(Resolve-Path -LiteralPath $candidate).Path; break}
-   }
-  }
-  if(!$ISCC){throw 'Previously qualified Inno Setup 6.7.3 compiler not found; supply -ISCC with a full path to a supported Inno Setup 6.3+ (6.x) or 7.x compiler to choose it explicitly.'}
- }
- $iv=(Get-Item -LiteralPath $ISCC).VersionInfo
- if((Split-Path -Leaf $ISCC) -ne 'ISCC.exe' -or !(($iv.FileMajorPart -eq 6 -and $iv.FileMinorPart -ge 3) -or $iv.FileMajorPart -eq 7)){
-  throw "Unsupported Inno compiler: $ISCC ($($iv.FileVersion)); expected Inno Setup 6.3+ (6.x) or 7.x."
- }
- $compilerHash=(Get-FileHash -LiteralPath $ISCC -Algorithm SHA256).Hash
- $iv | Format-List * | Out-File (Join-Path $results 'inno-version.txt')
- Get-FileHash -LiteralPath $ISCC -Algorithm SHA256 | Format-List | Out-File (Join-Path $results 'inno-hash.txt')
- [ordered]@{Path=$ISCC;Version=$iv.FileVersion;SHA256=$compilerHash;ExplicitSelection=$explicitCompiler;HistoricalVersion='6.7.3'} | ConvertTo-Json | Set-Content (Join-Path $results 'inno-selection.json') -Encoding UTF8
- Write-Host "Selected Inno Setup compiler: $ISCC ($($iv.FileVersion))" -ForegroundColor Cyan
+ # Reuse the same complete native preflight as the external APPLY operation.
+ $preflight=& (Join-Path $PSScriptRoot 'Invoke-ServicedPreflight.ps1') -ReferenceRoot $ReferenceRoot -SdkArchive $SdkArchive -Evidence (Join-Path $results 'Preflight') -Python $Python -ISCC $ISCC
+ $py=$preflight.Python.Path
+ $ISCC=$preflight.Compiler.Path
+ $compilerHash=$preflight.Compiler.SHA256
+ Assert-Hash $py $preflight.Python.SHA256
+ Assert-Hash $ISCC $compilerHash
+ $preflight.Compiler | ConvertTo-Json | Set-Content (Join-Path $results 'inno-selection.json') -Encoding UTF8
+ Write-Host "Selected Inno Setup compiler: $ISCC ($($preflight.Compiler.Version))" -ForegroundColor Cyan
  # Archive only committed bytes; verify every Git blob and the full inventory before extracting.
  $snapshot=Join-Path $work 'Source.zip'
  Run-Logged 'git-snapshot' $git @('-C',$repo,'archive','--format=zip','--prefix=VisualReports/',"--output=$snapshot",$commit)
@@ -161,11 +140,16 @@ try {
  $setup=Join-Path $outdir 'VisualReports-Private-Setup-win-x64.exe'
  if(Test-Path -LiteralPath $setup){throw 'Unexpected existing installer in fresh workspace'}
  Assert-Hash $ISCC $compilerHash
+ Assert-Hash $py $preflight.Python.SHA256
  Run-Logged 'compile-installer' $ISCC @((Join-Path $source 'installer\VisualReports.iss'))
  if(!(Test-Path -LiteralPath $setup -PathType Leaf) -or (Get-Item -LiteralPath $setup).Length -le 0){throw 'No installer generated'}
  Assert-Hash $ISCC $compilerHash
+ $engineMatches=@([regex]::Matches((Get-Content -Raw -LiteralPath (Join-Path $results 'compile-installer.log')), '(?im)^\s*Compiler engine version:\s*(?:Inno Setup\s+)?(\d+\.\d+\.\d+)(?:\b[^\r\n]*)\r?$') | ForEach-Object {$_.Groups[1].Value} | Select-Object -Unique)
+ if($engineMatches.Count -ne 1 -or $engineMatches[0] -ne $preflight.Compiler.Version){throw 'Actual installer compiler engine did not match preflight'}
+ $signature=(Get-AuthenticodeSignature -LiteralPath $setup).Status.ToString()
+ if($signature -ne 'NotSigned'){throw "Unexpected installer signature state: $signature; signing is not authorized"}
  $installerBuilt=$true
- [ordered]@{Path=$setup;Bytes=(Get-Item -LiteralPath $setup).Length;SHA256=(Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash;Signature=(Get-AuthenticodeSignature -LiteralPath $setup).Status.ToString()} | ConvertTo-Json | Set-Content (Join-Path $results 'installer.json')
+ [ordered]@{Path=$setup;Bytes=(Get-Item -LiteralPath $setup).Length;SHA256=(Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash;Signature=$signature} | ConvertTo-Json | Set-Content (Join-Path $results 'installer.json')
  if(Test-Path -LiteralPath $old){Assert-Hash $old '96D4C568F94FDA7BE2A3E6049FD4790F174C634E2D31C741EF1AF915551BD182'}
  Verify-Source; "PASS $($manifest.Count) committed source files after compiler" | Set-Content (Join-Path $results 'source-after.txt')
  $state='PRIVATE_INSTALLER_BUILT_PENDING_NATIVE_ACCEPTANCE'
