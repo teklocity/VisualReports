@@ -67,6 +67,8 @@ See the complete [GettingStarted example](samples/GettingStarted/Program.cs) for
 
 ## Documentation and license
 
+[Visual Reports documentation](docs/index.md)
+
 Start with [Getting Started](GETTING-STARTED.md), [execution model](docs/articles/execution-model.md), [sample gallery](docs/articles/sample-gallery.md), [documentation build](docs/articles/documentation-site.md) and [sample source](samples/README.md). The [SDK readme](README.SDK.md) describes the 1.0.0 SDK candidate and qualification status. Start with the [programming guide](docs/articles/programming-guide.md), [Designer manual](docs/articles/designer-manual.md) and [release status](docs/articles/release-status.md). Historical preview.1 examples are not the current onboarding path.
 
 Apache License 2.0 has been selected for TEKlocity-authored code. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](third_party/THIRD-PARTY-NOTICES.md). Raw public-data snapshots have separate attribution and reuse terms. See [data attribution](samples/data/real-world/ATTRIBUTION.md). See the [vendor notice supplement](third_party/VENDOR-NOTICE-SUPPLEMENT.md) for the next installer attribution delta. Brand rights, third-party redistribution and public release approval remain separate gates. Do not publish to GitHub Pages or NuGet.org from this private review candidate.
