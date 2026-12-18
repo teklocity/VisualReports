@@ -47,3 +47,94 @@ jobs:
           python tools/test_check_docfx_site.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/test_declared_api.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build tools/VisualReports.ApiInventory -c Release --warnaserror
+      - name: Install DocFX 2.81.0
+        run: dotnet tool install docfx --tool-path .tools --version 2.81.0
+      - name: Build complete reference and verify every known API ID
+        shell: pwsh
+        run: |
+          .\.tools\docfx.exe docs/docfx.json --warningsAsErrors
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/apply_docfx_brand.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_docfx_site.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_docfx_brand.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_api_coverage.py docs/_site
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check_declared_api.py docs/_site --evidence artifacts/qa/declared-api.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: private-docfx-full-reference
+          path: docs/_site
+          retention-days: 7
+      - name: Upload verified DocFX site for GitHub Pages
+        if: inputs.publish_pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs/_site
+  portable-reference:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04 # Playwright 1.57 supports Ubuntu 24.04; avoid floating OS selection
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.405'
+          skip-lts-prepass: true
+      - name: Verify exact SDK selection and record environment
+        shell: bash
+        run: |
+          test "$(dotnet --version)" = "10.0.405"
+          dotnet --info
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Compile portable APIs
+        run: dotnet build VisualReports.Desktop.slnx -c Release --warnaserror
+      - name: Build portable-only reference (does not qualify WinForms)
+        run: |
+          python3 tools/configure_docfx.py
+          dotnet tool install docfx --tool-path .tools --version 2.81.0
+          ./.tools/docfx docs/docfx.portable.generated.json --warningsAsErrors
+          python3 tools/apply_docfx_brand.py docs/_site-portable
+          python3 tools/check_docfx_site.py docs/_site-portable --portable
+          python3 tools/check_docfx_brand.py docs/_site-portable
+          python3 tools/check_api_coverage.py docs/_site-portable --portable
+          dotnet build tools/VisualReports.ApiInventory -c Release --warnaserror
+          python3 tools/test_declared_api.py
+          python3 tools/check_declared_api.py docs/_site-portable --portable --evidence artifacts/qa/declared-api-portable.json
+      - name: Qualify actual rendered browser experience
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium
+          python3 tools/check_docfx_browser.py docs/_site-portable
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && !inputs.publish_pages }}
+        with:
+          name: private-docfx-browser-evidence
+          path: artifacts/qa/docfx-browser
+          retention-days: 7
+          if-no-files-found: ignore
+  publish-pages:
+    name: Publish Visual Reports documentation
+    if: github.ref == 'refs/heads/main' && inputs.publish_pages
+    needs: [full-reference, portable-reference]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
