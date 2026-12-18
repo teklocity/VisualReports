@@ -67,7 +67,7 @@ See the complete [GettingStarted example](samples/GettingStarted/Program.cs) for
 
 ## Documentation and license
 
-[Visual Reports documentation](docs/index.md)
+[Visual Reports documentation](https://teklocity.github.io/VisualReports/)
 
 Start with [Getting Started](GETTING-STARTED.md), [execution model](docs/articles/execution-model.md), [sample gallery](docs/articles/sample-gallery.md), [documentation build](docs/articles/documentation-site.md) and [sample source](samples/README.md). The [SDK readme](README.SDK.md) describes the 1.0.0 SDK candidate and qualification status. Start with the [programming guide](docs/articles/programming-guide.md), [Designer manual](docs/articles/designer-manual.md) and [release status](docs/articles/release-status.md). Historical preview.1 examples are not the current onboarding path.
 
